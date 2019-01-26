@@ -80,7 +80,7 @@ public:
 
 	int Connect();
 	int Connect(string h, string p);
-	int Connect(string host, int defaultport);
+	int Connect(string hostport, int defaultport);
 	long int ReadPop (char *buffer, long int pktlen, long int bufferlen);
 	long int ReadTimeout(char *buffer, long int len, int timeout);
 	long int Read(char *buffer, long int len);
@@ -94,6 +94,9 @@ public:
 
 	int GetSocket() { return sock; };
 	void SetSocket(int s, struct sockaddr_storage *saddr, int saddrlen);
+
+	const string GetRemoteAddr();
+	const string GetLocalAddr();
 
 	const string WebGetURLHost (string url);
 	const string WebGetURLPort (string url);

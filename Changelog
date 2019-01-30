@@ -1,3 +1,6 @@
+2019-01-30:
+- Adding unix socket to the possible connections
+
 2019-01-26:
 - TCP::Write - added MSG_NOSIGNAL to send, in case something gets wrong the application would stop working
 

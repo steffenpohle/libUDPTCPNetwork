@@ -104,5 +104,37 @@ public:
 	int WebGetFile (string url, char *buffer, int maxsize);
 };
 
+
+
+/************************************************************************
+ * unix socket related functions
+ */
+class UNIX {
+private:
+	int sock;
+	string fname;
+	int readcnt;
+	int writecnt;
+
+public:
+	UNIX();
+	UNIX(int fd, string filename);
+	~UNIX();
+
+	int Connect(string file);
+	long int ReadTimeout(char *buffer, long int len, int timeout);
+	long int Read(char *buffer, long int len);
+	long int Write(char *buffer, long int len);
+	void Close();
+
+	int IsConnected();
+	int IsData(int timeout);	// timeout in ms;
+
+	int Listen(string filename);
+	UNIX* Accept();
+
+	int GetSocket() { return sock; };
+};
+
 #endif
 

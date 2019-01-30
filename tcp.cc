@@ -103,8 +103,8 @@ TCP* TCP::Accept() {
 
 	FD_ZERO(&rfds);
     FD_SET(sock, &rfds);
-    tv.tv_sec = 1;
-    tv.tv_usec = 0;
+    tv.tv_sec = 0;
+    tv.tv_usec = 1000;
 
 	retval = select (sock+1,  &rfds, NULL, NULL, &tv);
 	if (retval == -1 && errno == EINTR) {

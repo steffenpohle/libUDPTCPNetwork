@@ -180,6 +180,7 @@ int TCP::Connect() {
         if (sock == -1) continue;
         if (connect(sock, rp->ai_addr, rp->ai_addrlen) != -1) break;
         close(sock);
+        sock = -1;
     }
 
     freeaddrinfo(res);

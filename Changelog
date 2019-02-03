@@ -1,5 +1,6 @@
 2019-02-03:
 - fixed: if connection could not established we need to clear sock to -1
+- fixed: setsockopt SO_REUSE was not right option was not setup properly
 
 2019-01-30:
 - Adding unix socket to the possible connections

@@ -1,3 +1,7 @@
+2019-03-04:
+- fixed: TCP connect set up the sock struct too fast so threaded applications had some
+  problem if the connect went into a time out.
+
 2019-02-21:
 - fixed: TCP::Accept needed to set up the lenght of the sockaddr structure
 

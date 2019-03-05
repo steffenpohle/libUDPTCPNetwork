@@ -1,4 +1,5 @@
 2019-03-04:
+- added: TCP connections have set up a timeout of 2 seconds.
 - fixed: TCP connect set up the sock struct too fast so threaded applications had some
   problem if the connect went into a time out.
 

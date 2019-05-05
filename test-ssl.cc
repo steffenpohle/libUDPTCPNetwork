@@ -13,6 +13,8 @@ void server () {
 	SSLSocket ssl;
 	int i, timeout;
 	pid_t pid;
+	time_t time_start = time (NULL);
+	time_t time_now = time (NULL);
 	char buffer[NET_BUFFERSIZE];
 
 	//
@@ -31,7 +33,7 @@ void server () {
 
 	//
 	// check for connections
-	for (timeout = 10; timeout > 0; timeout--) {
+	for (;time_now - time_start < 10; time_now = time(NULL)) {
 		connection = tcpserver.Accept();
 		if (connection != NULL) {
 			//
@@ -47,7 +49,7 @@ void server () {
 				// returns.
 
 				tcpserver.Close();
-				if (ssl.Accept(connection->GetSocket()) != 1) {
+				if (ssl.Accept(connection->GetSocket(), 0) != 1) {
 					printf ("could not establish SSL connection:%s\n", strerror(errno));
 					exit (1);
 				}
@@ -75,7 +77,7 @@ void server () {
 				delete (connection);
 			}
 		}
-		sleep (1);
+		usleep (25000);
 	}
 };
 
@@ -83,9 +85,8 @@ void server () {
 void client () {
 	TCP tcpclient;
 	SSLSocket ssl;
-
 	char buffer[NET_BUFFERSIZE];
-	int i;
+	int i, res;
 
 	sleep (1); // wait one second to start the server
 
@@ -96,8 +97,9 @@ void client () {
 		exit (1);
 	}
 
-	if (ssl.Connect(tcpclient.GetSocket()) != 1) {
-		printf ("could not establish SSL connection:%s\n", strerror(errno));
+	res = ssl.Connect(tcpclient.GetSocket(), 100);
+	if (res == -1) {
+		printf ("could not establish SSL connection:errno:%s   sslerror:%s\n", strerror(errno), ssl.GetSSLErrorText(ssl.sslerror).c_str());
 		exit (1);
 	}
 
@@ -105,8 +107,9 @@ void client () {
 	// send some data
 	snprintf (buffer, NET_BUFFERSIZE, "nur ein kleiner Test.");
 	printf ("client:send '%s' to the server.\n", buffer);
+
 	if (ssl.Write(buffer, strlen (buffer)) != strlen (buffer)) {
-		printf ("could not send all data.\n");
+		printf ("could not send all data. errno:%s   sslerror:%s\n", strerror(errno), ssl.GetSSLErrorText(ssl.sslerror).c_str());
 		exit (1);
 	}
 

@@ -1,3 +1,7 @@
+2019-05-05:
+- added SSLSocket support. SSL.Connect (TCP.GetSocket())
+  it supports as well as non blocking connections with a defined timeout.
+
 2019-03-04:
 - added: TCP connections have set up a timeout of 2 seconds.
 - fixed: TCP connect set up the sock struct too fast so threaded applications had some

@@ -113,18 +113,26 @@ private:
 	int writecnt;
 	string certfile;
 	string keyfile;
+	int timeout;
 	SSL *ssl;
 	SSL_CTX *ctx;
+	struct timeval timeout_start;
+
 	int NewServerCTX();
 	int NewClientCTX();
-	const string GetSSLErrorText(int err);
+	void TimeoutReset();
+	int TimeoutTime();
+
 public:
+	int sslerror;
+
 	SSLSocket();
 	~SSLSocket();
 
+	const string GetSSLErrorText(int err);
 	int SetCertificat(string certf, string keyf);
-	int Connect(int sockfd);
-	int Accept(int sockfd);
+	int Connect(int sockfd, int block_timeout);
+	int Accept(int sockfd, int block_timeout);
 	long int Read(char *buffer, long int len);
 	long int Write(char *buffer, long int len);
 	int Close();		// returns socket

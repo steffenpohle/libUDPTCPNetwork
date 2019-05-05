@@ -12,6 +12,8 @@ void server () {
 	TCP *connection;
 	int i, timeout;
 	pid_t pid;
+	time_t time_start = time (NULL);
+	time_t time_now = time (NULL);
 	char buffer[NET_BUFFERSIZE];
 
 	//
@@ -23,7 +25,7 @@ void server () {
 
 	//
 	// check for connections
-	for (timeout = 5; timeout > 0; timeout--) {
+	for (;time_now - time_start < 10; time_now = time(NULL)) {
 		connection = tcpserver.Accept();
 		if (connection != NULL) {
 			//
@@ -38,7 +40,7 @@ void server () {
 				// by the parent process. Make sure the client exits and never
 				// returns.
 				tcpserver.Close();
-				i = connection->ReadTimeout(buffer, NET_BUFFERSIZE, 1000);
+				i = connection->Read(buffer, NET_BUFFERSIZE);
 				if (i > 0) {
 					int c;
 
@@ -61,7 +63,7 @@ void server () {
 				delete (connection);
 			}
 		}
-		sleep (1);
+		usleep (25000);
 	}
 };
 
@@ -79,6 +81,8 @@ void client () {
 		printf ("cloud not connect to server\n");
 		exit (1);
 	}
+
+	sleep (1);
 
 	//
 	// send some data

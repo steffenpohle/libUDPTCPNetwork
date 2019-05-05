@@ -5,6 +5,8 @@
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
+#include <openssl/ssl.h>
+#include <openssl/err.h>
 
 #include <string>
 
@@ -64,13 +66,10 @@ public:
 class TCP {
 private:
 	int sock;
-//	struct sockaddr_storage localaddr;
-//	struct sockaddr_storage remoteaddr;
 	string remote_host;
 	string remote_port;
 	int readcnt;
 	int writecnt;
-
 public:
 	TCP();
 	TCP(int s);
@@ -105,6 +104,33 @@ public:
 };
 
 
+/************************************************************************
+ * SSL functions
+ */
+class SSLSocket {
+private:
+	int readcnt;
+	int writecnt;
+	string certfile;
+	string keyfile;
+	SSL *ssl;
+	SSL_CTX *ctx;
+	int NewServerCTX();
+	int NewClientCTX();
+	const string GetSSLErrorText(int err);
+public:
+	SSLSocket();
+	~SSLSocket();
+
+	int SetCertificat(string certf, string keyf);
+	int Connect(int sockfd);
+	int Accept(int sockfd);
+	long int Read(char *buffer, long int len);
+	long int Write(char *buffer, long int len);
+	int Close();		// returns socket
+};
+
+
 
 /************************************************************************
  * unix socket related functions
@@ -135,6 +161,8 @@ public:
 
 	int GetSocket() { return sock; };
 };
+
+
 
 #endif
 

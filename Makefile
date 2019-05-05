@@ -6,13 +6,13 @@ ETCPREFIX=/etc
 
 CXX=g++
 CXXFLAGS= -ggdb -fPIC -pg -Wno-write-strings -I./ -std=c++11
-LDFLAGS= -lm -lc -pg
+LDFLAGS= -lm -lc -pg -lssl -lcrypto 
 
 DEFAULT_TCPPORT=6131
 DEFAULT_UDPPORT=6131
 DEFAULT_SERVER=localhost
 
-OBJLIB=network.o udp.o tcp.o unix.o
+OBJLIB=network.o udp.o tcp.o unix.o ssl.o
 INCLIB=config.h UDPTCPNetwork.h
 OBJLIB_NAME=UDPTCPNetwork
 TARGET=lib$(OBJLIB_NAME).so.$(VERSION)
@@ -20,13 +20,20 @@ TARGET=lib$(OBJLIB_NAME).so.$(VERSION)
 DISTNAME=libUDPTCPNetwork-$(VERSION)
 DEPENDFILE=.depend
 
-all: dep $(TARGET) test-udp test-tcp
+all: dep $(TARGET) test-udp test-tcp test-ssl
 
 test-tcp: $(TARGET) test-tcp.o config.h
 	$(CXX) test-tcp.o -o $@ $(LDFLAGS) -lUDPTCPNetwork -L./ -I./
 
+test-ssl: $(TARGET) test-ssl.o config.h
+	$(CXX) test-ssl.o -o $@ $(LDFLAGS) -lUDPTCPNetwork -L./ -I./
+
 test-udp: $(TARGET) test-udp.o config.h
 	$(CXX) test-udp.o -o $@ $(LDFLAGS) -lUDPTCPNetwork -L./ -I./
+
+keygen:
+	# openssl req -nodes -new -newkey rsa:2048 -sha256 -out csr.pem -keyout privkey.pem
+	openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout privkey.pem -out cert.pem
 
 install: $(TARGET)
 	cp -f $(TARGET) $(PREFIX)/lib/
@@ -51,6 +58,7 @@ dep:
 clean:
 	rm test-tcp -rf
 	rm test-udp -rf
+	rm test-ssl -rf
 	rm -rf gmon.out
 	rm *.s -rf
 	rm *.o -rf
@@ -61,6 +69,7 @@ clean:
 	rm -rf *.so
 	rm -rf *.a
 	rm -rf *.so.*
+	rm -rf *.pem -rf
 	
 
 cleanall: clean

@@ -6,7 +6,6 @@
 
 #define DEFAULT_PORT 12345
 
-
 void server () {
 	TCP tcpserver;
 	TCP *connection;

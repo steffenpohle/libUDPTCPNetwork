@@ -1,3 +1,6 @@
+2019-07-21:
+- fixed: compile will work with older versions of SSL.
+
 2019-05-05:
 - added SSLSocket support. SSL.Connect (TCP.GetSocket())
   it supports as well as non blocking connections with a defined timeout.

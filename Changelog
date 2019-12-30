@@ -1,3 +1,6 @@
+2019-12-29:
+- added: UDP reads can be set to non blocked mode.
+
 2019-07-21:
 - fixed: compile will work with older versions of SSL.
 

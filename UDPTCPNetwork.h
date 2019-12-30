@@ -48,6 +48,7 @@ public:
 
 	int Listen(int port);
 
+	int SetBlocked(int bl);
 	long int ReadTimeout(string *srcaddr, char *buffer, long int len, int timeout_ms);
 	long int Read(string *srcaddr, char *buffer, long int len);
 	long int Write(string destaddr, char *buffer, long int len);

@@ -6,6 +6,7 @@
 #include <sys/socket.h>
 #include <netinet/in.h>
 #include <arpa/inet.h>
+#include <fcntl.h>
 #include <netdb.h>
 #include <stdio.h>
 #include <unistd.h> /* close() */
@@ -90,6 +91,16 @@ long int UDP::Read(string *source, char *buffer, long int len) {
  	(*source) = inet_ntoa(srcAddr.sin_addr);
  	(*source) = (*source) + ":"	+ to_string (htons(srcAddr.sin_port));
     return n;
+}
+
+
+int UDP::SetBlocked(int bl) {
+	int flags = fcntl(sock, F_GETFL, 0);
+
+	if (bl) flags &= ~O_NONBLOCK;
+	else flags |= O_NONBLOCK;
+
+	return fcntl(sock, F_SETFL, flags | O_NONBLOCK);
 }
 
 

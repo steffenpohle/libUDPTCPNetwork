@@ -1,3 +1,6 @@
+2020-10-15:
+- added: TCP::isListen function
+
 2019-12-29:
 - added: UDP reads can be set to non blocked mode.
 

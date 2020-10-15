@@ -71,6 +71,7 @@ private:
 	string remote_port;
 	int readcnt;
 	int writecnt;
+	int islisten;
 public:
 	TCP();
 	TCP(int s);
@@ -88,6 +89,7 @@ public:
 	void Close();
 	int IsConnected();
 	int IsData(int timeout);	// timeout in ms;
+	int IsListen() { return islisten; };
 
 	int Listen(int port);
 	TCP* Accept();

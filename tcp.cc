@@ -2,17 +2,11 @@
  *
  */
 
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
-#include <arpa/inet.h>
-#include <netdb.h>
 #include <stdio.h>
 #include <unistd.h> /* close() */
 #include <stdlib.h>
 #include <string.h> /* memset() */
 #include <errno.h>
-#include <string.h>
 
 #include "UDPTCPNetwork.h"
 
@@ -66,7 +60,7 @@ int TCP::Listen(int port) {
         if (sock == -1) continue;
 
         i = 1;
-        if ((err = setsockopt (sock, SOL_SOCKET, SO_REUSEADDR, &i, sizeof (i))) != 0) {
+        if ((err = setsockopt (sock, SOL_SOCKET, SO_REUSEADDR, (char*)&i, sizeof (i))) != 0) {
         	printf ("%s:%d setsockopt error\n", __FILE__, __LINE__);
         }
 
@@ -75,7 +69,7 @@ int TCP::Listen(int port) {
 			sock = -1;
 			continue;
         }
-        if (listen (sock, 8) < 0) {
+        if (listen (sock, 8) < 0) {	// maximum of 8 connections at the time
 			close (sock);
 			sock = -1;
 			continue;
@@ -122,7 +116,11 @@ TCP* TCP::Accept() {
 	}
 
 	else if (retval) {
+#if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
+		newsock = accept (sock, (struct sockaddr *) &cli_addr, (int*) &cli_len);
+#else
 		newsock = accept (sock, (struct sockaddr *) &cli_addr, &cli_len);
+#endif
 		if (newsock < 0) return NULL;
 		tcp = new TCP();
 		tcp->SetSocket(newsock, &cli_addr, cli_len);
@@ -188,7 +186,7 @@ int TCP::Connect() {
 		// setup timeout to max 2 secs
 		timeout.tv_sec = 2;
 		timeout.tv_usec = 0;
-		setsockopt(s, SOL_SOCKET, SO_SNDTIMEO, &timeout, sizeof(timeout));
+		setsockopt(s, SOL_SOCKET, SO_SNDTIMEO, (char*)&timeout, sizeof(timeout));
 		
         if (s == -1) continue;
         if (connect(s, rp->ai_addr, rp->ai_addrlen) != -1) {

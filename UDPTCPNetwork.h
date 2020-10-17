@@ -2,9 +2,42 @@
 #ifndef _UDPTCPNETWORK_H_
 #define _UDPTCPNETWORK_H_
 
+#if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
+
+#define _NTDDI_VERSION_FROM_WIN32_WINNT2(ver)    ver##0000
+#define _NTDDI_VERSION_FROM_WIN32_WINNT(ver)     _NTDDI_VERSION_FROM_WIN32_WINNT2(ver)
+
+#ifndef _WIN32_WINNT
+#  define _WIN32_WINNT 0x501
+#endif
+#ifndef NTDDI_VERSION
+#  define NTDDI_VERSION _NTDDI_VERSION_FROM_WIN32_WINNT(_WIN32_WINNT)
+#endif
+
+#include <winsock2.h>
+#include <io.h>
+#include <Ws2tcpip.h>
+#include <string.h>
+
+#ifndef bzero
+#define bzero(__z__, __x__) memset (__z__, 0x0, __x__)
+#endif
+
+#ifndef MSG_NOSIGNAL
+# define MSG_NOSIGNAL 0
+#endif
+
+#else
+
 #include <sys/types.h>
 #include <sys/socket.h>
 #include <netinet/in.h>
+#include <arpa/inet.h>
+#include <netdb.h>
+#include <sys/un.h>
+
+#endif
+
 #include <openssl/ssl.h>
 #include <openssl/err.h>
 
@@ -146,6 +179,8 @@ public:
 /************************************************************************
  * unix socket related functions
  */
+#if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
+#else
 class UNIX {
 private:
 	int sock;
@@ -172,7 +207,7 @@ public:
 
 	int GetSocket() { return sock; };
 };
-
+#endif
 
 
 #endif

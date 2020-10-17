@@ -4,9 +4,12 @@ VERSION=0.1
 PREFIX=/usr/local
 ETCPREFIX=/etc
 
+# WINLIBS=-lwsock32 -lws2_32
+
 CXX=g++
 CXXFLAGS= -ggdb -fPIC -pg -Wno-write-strings -I./ -std=c++11
-LDFLAGS= -lm -lc -pg -lssl -lcrypto 
+# LDFLAGS= -lm -lc -pg -lssl -lcrypto $(WINLIBS)
+LDFLAGS= -lm -pg -lssl -lcrypto $(WINLIBS)
 
 DEFAULT_TCPPORT=6131
 DEFAULT_UDPPORT=6131
@@ -23,13 +26,13 @@ DEPENDFILE=.depend
 all: dep $(TARGET) test-udp test-tcp test-ssl
 
 test-tcp: $(TARGET) test-tcp.o config.h
-	$(CXX) test-tcp.o -o $@ $(LDFLAGS) -lUDPTCPNetwork -L./ -I./
+	$(CXX) test-tcp.o -o $@ -lUDPTCPNetwork -L./ -I./ $(LDFLAGS)
 
 test-ssl: $(TARGET) test-ssl.o config.h
-	$(CXX) test-ssl.o -o $@ $(LDFLAGS) -lUDPTCPNetwork -L./ -I./
+	$(CXX) test-ssl.o -o $@ -lUDPTCPNetwork -L./ -I./ $(LDFLAGS) 
 
 test-udp: $(TARGET) test-udp.o config.h
-	$(CXX) test-udp.o -o $@ $(LDFLAGS) -lUDPTCPNetwork -L./ -I./
+	$(CXX) test-udp.o -o $@ -lUDPTCPNetwork -L./ -I./  $(LDFLAGS)
 
 keygen:
 	# openssl req -nodes -new -newkey rsa:2048 -sha256 -out csr.pem -keyout privkey.pem
@@ -48,7 +51,8 @@ uninstall:
 rebuild: clean all
 
 $(TARGET): $(OBJLIB) $(INCLIB)
-	$(CXX) -shared -Wl,-soname,lib$(OBJLIB_NAME).so -o $(TARGET) $^ -lc $(LDFLAGS)
+	# $(CXX) -shared -Wl,-soname,lib$(OBJLIB_NAME).so -o $(TARGET) $^ -lc $(LDFLAGS)
+	$(CXX) -shared -Wl,-soname,lib$(OBJLIB_NAME).so -o $(TARGET) $^ $(LDFLAGS)
 	ln -sf $(TARGET) lib$(OBJLIB_NAME).so
 	ar rcs lib$(OBJLIB_NAME).a $(OBJLIB)
 
@@ -68,6 +72,7 @@ clean:
 	rm -rf .depend
 	rm -rf *.so
 	rm -rf *.a
+	rm -rf *.dll
 	rm -rf *.so.*
 	rm -rf *.pem -rf
 	

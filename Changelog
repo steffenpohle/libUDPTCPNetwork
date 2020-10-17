@@ -1,3 +1,6 @@
+2020-10-18:
+- added support for windows. Everything should work but UNIX sockets.
+
 2020-10-15:
 - added: TCP::isListen function
 

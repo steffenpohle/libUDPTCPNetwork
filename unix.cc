@@ -2,12 +2,6 @@
  *
  */
 
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <sys/un.h>
-#include <netinet/in.h>
-#include <arpa/inet.h>
-#include <netdb.h>
 #include <stdio.h>
 #include <unistd.h> /* close() */
 #include <stdlib.h>
@@ -16,6 +10,11 @@
 #include <string.h>
 
 #include "UDPTCPNetwork.h"
+
+// for now no support on windows
+#if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
+#warning UNIX socket are not supported on windows.
+#else
 
 UNIX::~UNIX() {
 	Close();
@@ -208,3 +207,4 @@ int UNIX::IsData(int timeout) {
 };
 
 
+#endif

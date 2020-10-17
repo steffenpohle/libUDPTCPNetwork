@@ -6,6 +6,8 @@
 
 #define DEFAULT_PORT 12345
 
+#if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
+#else
 
 void server () {
 	TCP tcpserver;
@@ -106,11 +108,13 @@ void client () {
 	tcpclient.Close();
 };
 
-
+#endif
 
 int main (int argc, char **argv) {
 	pid_t pid;
 
+#if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
+#else
 	pid = fork();
 	if (pid == 0) { // child process
 		client();
@@ -121,6 +125,7 @@ int main (int argc, char **argv) {
 	else {			// parent process
 		server();
 	}
+#endif
 
 	return 0;
 };

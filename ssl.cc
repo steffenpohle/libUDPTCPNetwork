@@ -114,8 +114,13 @@ int SSLSocket::Connect (int sockfd, int block_timeout) {
 	timeout = block_timeout;
 
 	if (sockfd > 0 && block_timeout > 0) {
+#if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
+		u_long mode = 1;
+		ioctlsocket(sockfd, FIONBIO, &mode);
+#else
 		flags = fcntl(sockfd, F_GETFL, 0);
 		fcntl(sockfd, F_SETFL, flags | O_NONBLOCK);
+#endif
 	}
 
 	ssl = SSL_new(ctx);
@@ -142,8 +147,13 @@ int SSLSocket::Accept (int sockfd, int block_timeout) {
 	NewServerCTX();
 
 	if (sockfd > 0 && block_timeout > 0) {
+#if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
+		u_long mode = 1;
+		ioctlsocket(sockfd, FIONBIO, &mode);
+#else
 		flags = fcntl(sockfd, F_GETFL, 0);
 		fcntl(sockfd, F_SETFL, flags | O_NONBLOCK);
+#endif
 	}
 
 	ssl = SSL_new(ctx);
@@ -220,8 +230,13 @@ int SSLSocket::Close () {
 	}
 
 	if (sock > 0 && timeout > 0) {
+#if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
+		u_long mode = 0;
+		ioctlsocket(sock, FIONBIO, &mode);
+#else
 		flags = fcntl(sock, F_GETFL, 0);
 		fcntl(sock, F_SETFL, flags & ~(O_NONBLOCK));
+#endif
 	}
 
 	return sock;

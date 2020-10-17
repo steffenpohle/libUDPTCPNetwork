@@ -1,11 +1,6 @@
 
 #include "UDPTCPNetwork.h"
 
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
-#include <arpa/inet.h>
-#include <netdb.h>
 #include <stdio.h>
 #include <unistd.h> /* close() */
 #include <string.h> /* memset() */
@@ -14,12 +9,10 @@ using namespace std;
 
 char dnsip[NET_HOSTLEN];
 
-
 //
 // convert host and port to sockaddr_in6
 //
-int dns_filladdr (string host, string port, int ai_family,
-		struct sockaddr_storage *sAddr) {
+int dns_filladdr (string host, string port, int ai_family, struct sockaddr_storage *sAddr) {
     struct addrinfo hints, *res;
     int err;
 

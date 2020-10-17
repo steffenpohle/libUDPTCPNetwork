@@ -2,12 +2,7 @@
  *
  */
 
-#include <sys/types.h>
-#include <sys/socket.h>
-#include <netinet/in.h>
-#include <arpa/inet.h>
 #include <fcntl.h>
-#include <netdb.h>
 #include <stdio.h>
 #include <unistd.h> /* close() */
 #include <stdlib.h>
@@ -95,12 +90,17 @@ long int UDP::Read(string *source, char *buffer, long int len) {
 
 
 int UDP::SetBlocked(int bl) {
+#if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
+	u_long mode = bl;
+	return ioctlsocket(sock, FIONBIO, &mode);
+#else
 	int flags = fcntl(sock, F_GETFL, 0);
 
 	if (bl) flags &= ~O_NONBLOCK;
 	else flags |= O_NONBLOCK;
 
 	return fcntl(sock, F_SETFL, flags | O_NONBLOCK);
+#endif
 }
 
 

@@ -1,0 +1,16 @@
+
+PREFIX = /usr/local
+ETCPREFIX = /etc
+
+LINUXVERSION = 1
+
+CXX = g++
+CXXFLAGS = -ggdb -fPIC -pg -Wno-write-strings -I./ -std=c++11 -DBUILD_LINUX
+LDFLAGS = -lm -pg -lssl -lcrypto
+
+TARGET = lib$(OBJLIB_NAME).so.$(VERSION)
+
+DISTNAME = lib$(OBJLIB_NAME)-$(VERSION)
+DEPENDFILE = .depend
+
+LINKPARAMS = -Wl,-soname,lib$(OBJLIB_NAME).so

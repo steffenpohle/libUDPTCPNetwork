@@ -1,4 +1,12 @@
 # .SILENT:
+#
+# to build the windows version please install MSYS2
+#
+# this file should not been used anymore use make configwindows; make ; make install instead
+#
+#
+
+
 
 VERSION=0.1
 PREFIX=/usr

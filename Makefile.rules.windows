@@ -1,0 +1,14 @@
+
+VERSION = 0.1
+PREFIX = /usr
+ETCPREFIX = /etc
+WINVERSION = 1
+CXX = g++
+CXXFLAGS = -ggdb -fPIC -Wno-write-strings -I./ -std=c++11 -DBUILD_WINDOWS
+LDFLAGS = -lm -lssl -lcrypto -lwsock32 -lws2_32
+TARGET = $(OBJLIB_NAME).dll
+
+DISTNAME = lib$(OBJLIB_NAME)-$(VERSION)
+DEPENDFILE = .depend
+
+LINKPARAMS = -Wl,--out-implib,libUDPTCPNetwork.a

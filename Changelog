@@ -1,4 +1,5 @@
 2020-10-18:
+- fixed windows support with TCP sockets. Needed to call closesocket on windows.
 - added support for windows. Everything should work but UNIX sockets.
 
 2020-10-15:

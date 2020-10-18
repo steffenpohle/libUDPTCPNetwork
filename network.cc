@@ -8,6 +8,7 @@
 using namespace std;
 
 char dnsip[NET_HOSTLEN];
+int UDPTCPNetwork_init = 0;
 
 //
 // convert host and port to sockaddr_in6
@@ -38,4 +39,30 @@ int dns_filladdr (string host, string port, int ai_family, struct sockaddr_stora
 char* itoa(char* buffer, int number, int size) {
 	snprintf (buffer, size, "%d", number);
 	return buffer;
+}
+
+
+void UDPTCPNetwork_Startup() {
+	if (UDPTCPNetwork_init != 0) return;
+
+	printf ("%s\n", __FUNCTION__);
+
+#ifdef BUILD_WINDOWS
+
+    WORD wVersionRequested;
+    WSADATA wsaData;
+    int err;
+
+/* Use the MAKEWORD(lowbyte, highbyte) macro declared in Windef.h */
+    wVersionRequested = MAKEWORD(2, 2);
+
+    err = WSAStartup(wVersionRequested, &wsaData);
+    if (err != 0) {
+        /* Tell the user that we could not find a usable */
+        /* Winsock DLL.                                  */
+        printf("WSAStartup failed with error: %d\n", err);
+        return;
+    }
+#endif
+    UDPTCPNetwork_init = 1;
 }

@@ -67,11 +67,13 @@ dep:
 	
 clean:
 	rm Makefile.rules -rf 
-	rm test-tcp -rf
+	rm test-tcpserver -rf
+	rm test-tcpclient -rf
 	rm test-udp -rf
 	rm test-ssl -rf
 	rm -rf gmon.out
 	rm *.s -rf
+	rm *.exe -rf
 	rm *.o -rf
 	rm *.oo -rf
 	rm *~ -rf

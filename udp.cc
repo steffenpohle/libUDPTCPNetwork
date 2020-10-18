@@ -12,6 +12,7 @@
 #include "UDPTCPNetwork.h"
 
 UDP::UDP() {
+	UDPTCPNetwork();
 	sock = -1;
 	localport = -1;
 	writecnt = 0;

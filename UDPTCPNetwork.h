@@ -4,6 +4,8 @@
 
 #if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
 
+#define WIN32_LEAN_AND_MEAN
+
 #define _NTDDI_VERSION_FROM_WIN32_WINNT2(ver)    ver##0000
 #define _NTDDI_VERSION_FROM_WIN32_WINNT(ver)     _NTDDI_VERSION_FROM_WIN32_WINNT2(ver)
 
@@ -45,6 +47,8 @@
 
 using namespace std;
 
+#define SOCKET int
+
 #define NET_HOSTLEN 256
 #define NET_PORTLEN 6
 #define NET_BUFFERSIZE 1024
@@ -60,8 +64,9 @@ using namespace std;
 int dns_filladdr (string host, string port, int ai_family,
 		struct sockaddr_storage *sAddr);
 char *itoa(char* buffer, int number, int size);
-
-
+void UDPTCPNetwork_Startup();
+extern int UDPTCPNetwork_init;
+#define UDPTCPNetwork() if(UDPTCPNetwork_init == 0) UDPTCPNetwork_Startup()
 
 /************************************************************************
  *
@@ -70,7 +75,7 @@ char *itoa(char* buffer, int number, int size);
  */
 class UDP {
 private:
-	int sock;
+	SOCKET sock;
 	int localport;
 	size_t readcnt;
 	size_t writecnt;
@@ -99,7 +104,7 @@ public:
  */
 class TCP {
 private:
-	int sock;
+	SOCKET sock;
 	string remote_host;
 	string remote_port;
 	int readcnt;
@@ -107,7 +112,7 @@ private:
 	int islisten;
 public:
 	TCP();
-	TCP(int s);
+	TCP(SOCKET s);
 	TCP(string h, string p);
 	TCP(string hostport, int defaultport);
 	~TCP();
@@ -127,8 +132,8 @@ public:
 	int Listen(int port);
 	TCP* Accept();
 
-	int GetSocket() { return sock; };
-	void SetSocket(int s, struct sockaddr_storage *saddr, int saddrlen);
+	SOCKET GetSocket() { return sock; };
+	void SetSocket(SOCKET s, struct sockaddr_storage *saddr, int saddrlen);
 
 	const string GetRemoteAddr();
 	const string GetLocalAddr();

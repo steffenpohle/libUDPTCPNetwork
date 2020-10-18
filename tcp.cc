@@ -15,6 +15,7 @@ TCP::~TCP() {
 }
 
 TCP::TCP() {
+	UDPTCPNetwork();
 	sock = 0;
 	writecnt = 0;
 	readcnt = 0;
@@ -93,7 +94,8 @@ int TCP::Listen(int port) {
 TCP* TCP::Accept() {
 	fd_set rfds;
 	struct timeval tv;
-	int retval, newsock, err, i;
+	int retval, err, i;
+	SOCKET newsock;
 	struct sockaddr_storage cli_addr;
 	unsigned int cli_len = sizeof(cli_addr);
 	char host[NET_BUFFERSIZE];
@@ -121,9 +123,13 @@ TCP* TCP::Accept() {
 #else
 		newsock = accept (sock, (struct sockaddr *) &cli_addr, &cli_len);
 #endif
+		printf ("%s:%d newsock:%d", __FILE__, __LINE__, newsock);
+
 		if (newsock < 0) return NULL;
 		tcp = new TCP();
 		tcp->SetSocket(newsock, &cli_addr, cli_len);
+		printf ("%s:%d setup TCP object   sock:%d", __FILE__, __LINE__, tcp->GetSocket());
+
 		return tcp;
 	}
 	return NULL;
@@ -220,12 +226,16 @@ long int TCP::Read(char *buffer, long int len) {
     long int len_ = len;
 
     if (sock <= 0) return -2;
-    len_ = read (sock, (void*)buffer, len);
-	// printf ("read: "); debug_mem(buffer, len_);
+    len_ = recv (sock, buffer, len, 0);
+    printf ("read: %d\n", len_);
 
     if (len_ < 0 && errno == EAGAIN) len_ = 0;
     else if (len_ < 0 && errno != EAGAIN) {
-    //    fprintf (stderr, "%s ERROR:%s\n", __FUNCTION__, strerror (errno));
+#ifdef BUILD_WINDOWS
+        printf ("%s ERROR:%s\n", __FUNCTION__, strerror (errno));
+#else
+    	fprintf (stderr, "%s ERROR:%s\n", __FUNCTION__, strerror (errno));
+#endif
         len_ = -2;
     }
     else if (len_ == 0) len_ = -1;
@@ -267,7 +277,11 @@ long int TCP::Write(char *buffer, long int len) {
 
 
 void TCP::Close() {
+#ifdef BUILD_WINDOWS
+	closesocket(sock);
+#else
 	if (sock > 0)	close (sock);
+#endif
     sock = -1;
     islisten = false;
 };
@@ -444,8 +458,6 @@ const string TCP::GetRemoteAddr() {
 
 const string TCP::GetLocalAddr() {
 	string ret;
-
-
 
 	return ret;
 };

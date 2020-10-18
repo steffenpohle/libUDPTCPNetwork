@@ -40,7 +40,8 @@ int main(int argc, char **argv) {
 		}
 
 		if (connection != NULL) {
-			i = connection->Read(buffer, NET_BUFFERSIZE);
+			memset (buffer, 0x0, NET_BUFFERSIZE);
+			i = connection->ReadTimeout(buffer, NET_BUFFERSIZE, 100);
 			if (i >= 0) {
 				int c;
 

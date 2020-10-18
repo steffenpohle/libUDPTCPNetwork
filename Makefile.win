@@ -3,12 +3,10 @@
 VERSION=0.1
 PREFIX=/usr
 ETCPREFIX=/etc
-
-WINLIBS=-lwsock32 -lws2_32
-
+WINVERSION = 1
 CXX=g++
-CXXFLAGS= -ggdb -fPIC -Wno-write-strings -I./ -std=c++11
-LDFLAGS= -lm -lssl -lcrypto $(WINLIBS)
+CXXFLAGS= -ggdb -fPIC -Wno-write-strings -I./ -std=c++11 -DBUILD_WINDOWS
+LDFLAGS= -lm -lssl -lcrypto -lwsock32 -lws2_32
 
 DEFAULT_TCPPORT=6131
 DEFAULT_UDPPORT=6131
@@ -49,7 +47,7 @@ uninstall:
 rebuild: clean all
 
 $(TARGET): $(OBJLIB) $(INCLIB)
-	$(CXX) -shared -Wl,--out-implib,libUDPTCPNetwork.a -o $(TARGET) $^ $(LDFLAGS)
+	$(CXX) -shared $(LINKPARAMS) -o $(TARGET) $^ $(LDFLAGS)
 	ln -sf $(TARGET) lib$(OBJLIB_NAME).so
 	ar rcs lib$(OBJLIB_NAME).a $(OBJLIB)
 

@@ -105,6 +105,8 @@ public:
 class TCP {
 private:
 	SOCKET sock;
+	struct sockaddr_storage peeraddr;
+
 	string remote_host;
 	string remote_port;
 	int readcnt;
@@ -133,7 +135,7 @@ public:
 	TCP* Accept();
 
 	SOCKET GetSocket() { return sock; };
-	void SetSocket(SOCKET s, struct sockaddr_storage *saddr, int saddrlen);
+	void SetSocket(SOCKET s, struct sockaddr_storage *saddr, socklen_t saddrlen);
 
 	const string GetRemoteAddr();
 	const string GetLocalAddr();

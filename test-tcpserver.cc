@@ -36,30 +36,23 @@ int main(int argc, char **argv) {
 		if (connection == NULL) {
 			connection = tcpserver.Accept();
 			if (connection != NULL)
-				printf ("                       server: got a new connection\n");
+				printf ("   server: got a new connection from:%s\n", connection->GetRemoteAddr().c_str());
 		}
 
 		if (connection != NULL) {
 			memset (buffer, 0x0, NET_BUFFERSIZE);
 			i = connection->ReadTimeout(buffer, NET_BUFFERSIZE, 100);
-			if (i >= 0) {
+			if (i > 0) {
 				int c;
 
-				printf ("                       server: (child) got: '%s'\n", buffer);
+				printf ("   server: (child) got: '%s'\n", buffer);
 				for (c = 0; c < i; c++) buffer[c] = toupper(buffer[c]);
 				connection->Write(buffer, i);
 			}
-			else {
-				printf ("                       server: (child) got: nothing (i:%d)\n", i);
+			else if (i < 0) {
 				delete connection;
 				connection = NULL;
 			}
-		}
-		else {
-			//
-			// parent process - just close the client connection
-			// it will be handeled by the child process.
-			printf ("no connection\n");
 		}
 		usleep (25000);
 	}

@@ -35,6 +35,7 @@ int main(int argc, char **argv) {
 	while(1) {
 		if (connection == NULL) {
 			connection = tcpserver.Accept();
+			printf ("accept connection? %p\n", connection);
 			if (connection != NULL)
 				printf ("   server: got a new connection from:%s\n", connection->GetRemoteAddr().c_str());
 		}

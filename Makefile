@@ -10,6 +10,7 @@ DEFAULT_SERVER=localhost
 
 OBJLIB=network.o udp.o tcp.o unix.o ssl.o
 INCLIB=UDPTCPNetwork.h
+DISTNAME=libUDPTCPNetwork-$(VERSION)
 
 ifeq ($(TARGET),)
 noconfig: help
@@ -98,7 +99,8 @@ config:
 
 dist: clean
 	mkdir -p $(DISTNAME)
-	cp -rf Makefile $(DISTNAME)
+	cp -rf Makefile* $(DISTNAME)
+	cp -rf Changelog $(DISTNAME)
 	cp -rf *.h $(DISTNAME)
 	cp -rf *.cc $(DISTNAME)
 	tar cvzf $(DISTNAME).tgz  --exclude=*/CVS/* --exclude=*/CVS/ $(DISTNAME)

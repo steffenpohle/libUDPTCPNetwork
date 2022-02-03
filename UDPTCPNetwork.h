@@ -106,12 +106,13 @@ class TCP {
 private:
 	SOCKET sock;
 	struct sockaddr_storage peeraddr;
-
 	string remote_host;
 	string remote_port;
 	int readcnt;
 	int writecnt;
 	int islisten;
+
+	int WebHeaderGetParamValue(std::string line, std::string *parm, std::string *value);
 public:
 	TCP();
 	TCP(SOCKET s);
@@ -140,10 +141,8 @@ public:
 	const string GetRemoteAddr();
 	const string GetLocalAddr();
 
-	const string WebGetURLHost (string url);
-	const string WebGetURLPort (string url);
-	const string WebGetURLFile (string url);
-	int WebGetFile (string url, char *buffer, int maxsize);
+	int WebGetURLElements (string url, string *host, string *port, string *file);
+	int WebGetFile (string url, char *buffer, int maxsize, char *formdata);
 };
 
 

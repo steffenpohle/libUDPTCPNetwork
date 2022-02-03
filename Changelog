@@ -1,3 +1,7 @@
+2022-02-02:
+- TCP::WebGetFile downloaading from web is working fine now.
+- TCP constructor is dealing better on windows now. WinSock is Hell.
+
 2020-10-18:
 - needed to disable ipv6 on windows for the moment, as long as i can't
   get both ipv4 and ipv6 to work at the same time.

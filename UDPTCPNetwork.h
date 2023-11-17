@@ -143,6 +143,7 @@ public:
 
 	int WebGetURLElements (string url, string *host, string *port, string *file);
 	int WebGetFile (string url, char *buffer, int maxsize, char *formdata);
+	int WebGetFile (string url, char *buffer, int maxsize, char *formdata, int timeout_ms);
 };
 
 

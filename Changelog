@@ -1,3 +1,6 @@
+2023-11-17:
+- TCP::WebGetFile timeout increased to 20000ms and added another function including an timeout parameter.
+
 2022-02-02:
 - TCP::WebGetFile downloaading from web is working fine now.
 - TCP constructor is dealing better on windows now. WinSock is Hell.

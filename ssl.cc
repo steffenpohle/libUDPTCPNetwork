@@ -100,6 +100,9 @@ int SSLSocket::NewClientCTX() {
 int SSLSocket::SetCertificat(string certf, string keyf) {
 	certfile = certf;
 	keyfile = keyf;
+	
+	if (access (certf.c_str(), R_OK) != 0) return 0;
+	if (access (keyf.c_str(), R_OK) != 0) return 0;
 
 	return 1;
 };

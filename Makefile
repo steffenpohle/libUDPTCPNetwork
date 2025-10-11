@@ -23,6 +23,7 @@ help:
 	echo "set up configuration"
 	echo "   make configwindows    to generate the windows build"
 	echo "   make configlinux      to generate the linix build"
+	echo "   make keygen           create self signed certificate"
 
 configlinux: clean
 	cp -f Makefile.rules.linux Makefile.rules

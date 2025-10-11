@@ -9,6 +9,7 @@ test-tcpserver
 test-udp
 .depend
 .Makefile.rules
+Makefile.rules
 
 # ---> Eclipse
 .metadata

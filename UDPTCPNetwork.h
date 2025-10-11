@@ -61,12 +61,15 @@ using namespace std;
  * global functions needed for networking
  *
  */
+extern int UDPTCPNetwork_init;
+
 int dns_filladdr (string host, string port, int ai_family,
 		struct sockaddr_storage *sAddr);
 char *itoa(char* buffer, int number, int size);
 void UDPTCPNetwork_Startup();
-extern int UDPTCPNetwork_init;
 #define UDPTCPNetwork() if(UDPTCPNetwork_init == 0) UDPTCPNetwork_Startup()
+
+int file_is_readable (const char *fname);
 
 /************************************************************************
  *

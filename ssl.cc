@@ -101,8 +101,8 @@ int SSLSocket::SetCertificat(string certf, string keyf) {
 	certfile = certf;
 	keyfile = keyf;
 	
-	if (access (certf.c_str(), R_OK) != 0) return 0;
-	if (access (keyf.c_str(), R_OK) != 0) return 0;
+	if (!file_is_readable(certf.c_str())) return 0;
+	if (!file_is_readable(keyf.c_str())) return 0;
 
 	return 1;
 };

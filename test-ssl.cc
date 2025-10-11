@@ -30,7 +30,7 @@ void server () {
 	//
 	// init SSL
 	printf ("server: setting up certificates\n");
-	if (ssl.SetCertificat("cert.pem", "privkey.pem") != 0) {
+	if (ssl.SetCertificat("cert.pem", "privkey.pem") != 1) {
 		printf ("server: SetCertificat error:%s\n", strerror(errno));
 		exit (1);
 	}

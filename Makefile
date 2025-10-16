@@ -74,6 +74,7 @@ clean:
 	rm Makefile.rules -rf 
 	rm test-tcpserver -rf
 	rm test-tcpclient -rf
+	rm test-json -rf
 	rm test-udp -rf
 	rm test-ssl -rf
 	rm -rf gmon.out

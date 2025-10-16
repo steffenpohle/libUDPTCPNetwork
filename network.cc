@@ -82,3 +82,17 @@ int file_is_readable (const char *fname) {
     return 1;
 };
 
+
+std::string string_to_upper(std::string s) {
+    for (int i = 0; i < s.length(); i++) s[i] = toupper(s[i]);
+    return s;
+};
+
+
+std::string string_to_lower(std::string s) {
+    for (int i = 0; i < s.length(); i++) s[i] = tolower(s[i]);
+    return s;
+};
+
+
+

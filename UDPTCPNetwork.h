@@ -40,6 +40,7 @@
 
 #endif
 
+#include "UDPTCPNetwork-json.h"
 #include <openssl/ssl.h>
 #include <openssl/err.h>
 
@@ -69,6 +70,8 @@ char *itoa(char* buffer, int number, int size);
 void UDPTCPNetwork_Startup();
 #define UDPTCPNetwork() if(UDPTCPNetwork_init == 0) UDPTCPNetwork_Startup()
 
+std::string string_to_lower(std::string s);
+std::string string_to_upper(std::string s);
 int file_is_readable (const char *fname);
 
 /************************************************************************
@@ -184,7 +187,8 @@ public:
 	int Close();		// returns socket
 };
 
-
+std::string getsha256sum(std::string *in);
+std::string getrandomtext(int numbytes);
 
 /************************************************************************
  * unix socket related functions

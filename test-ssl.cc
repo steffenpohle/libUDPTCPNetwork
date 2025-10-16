@@ -9,6 +9,20 @@
 #if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
 #else
 
+int test_sha256() {
+    // generated with echo -n topsecret | sha256sum
+    std::string hash_test = "53336a676c64c1396553b2b7c92f38126768827c93b64d9142069c10eda7a721";
+    std::string in = "topsecret";
+    std::string hash = getsha256sum(&in);
+    
+    if (hash.compare(hash_test) != 0) {
+        printf ("test for sha256 hash failed. please fix function getsha256sum()\n");
+        exit (1);
+    }
+    else printf ("ok\n");
+    return 0;
+};
+
 void server () {
 	TCP tcpserver;
 	TCP *connection;
@@ -18,6 +32,13 @@ void server () {
 	time_t time_start = time (NULL);
 	time_t time_now = time (NULL);
 	char buffer[NET_BUFFERSIZE];
+
+	//
+	// test sha function
+	if (test_sha256() != 0) {
+		printf ("getsha256sum - test failed\n");
+		exit(1);
+	}
 
 	//
 	// start the server

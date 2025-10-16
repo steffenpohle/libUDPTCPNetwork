@@ -308,3 +308,59 @@ int SSLSocket::TimeoutTime() {
 			((tv.tv_usec-timeout_start.tv_usec) / 1000);
 };
 
+/// @brief generate an sha256 hash from the giving string
+/// @param in string to get an hash sum from
+/// @return hashsum
+std::string getsha256sum(std::string *in) {
+    std::string out = "";
+    EVP_MD_CTX *mdctx;
+    unsigned char *chksum = NULL;
+    unsigned int chksumlen;
+    char hex[] = "0123456789abcdef";
+    int i;
+
+    if (in == NULL) return "";
+
+    if ((mdctx = EVP_MD_CTX_create()) == NULL) return "";
+    if (1 != EVP_DigestInit_ex(mdctx, EVP_sha256(), NULL)) {
+        EVP_MD_CTX_destroy(mdctx);
+        return "";
+    }
+    if (1 != EVP_DigestUpdate(mdctx, in->c_str(), strlen(in->c_str()))) {
+        EVP_MD_CTX_destroy(mdctx);
+        return "";
+    }
+    if ((chksum = (unsigned char *)OPENSSL_malloc(EVP_MD_size(EVP_sha256()))) == NULL) {
+        EVP_MD_CTX_destroy(mdctx);
+        return "";
+    }
+
+    if (1 != EVP_DigestFinal_ex(mdctx, chksum, &chksumlen)) out = "";
+    else {
+        //
+        // convert data to hex;
+        for (out = "", i = 0; i < chksumlen; i++) {
+            unsigned char c = chksum[i];
+            out += hex[(c >> 4) & 0x0f];
+            out += hex[c & 0x0f];
+        }
+    }
+
+    OPENSSL_free (chksum);
+    EVP_MD_CTX_destroy(mdctx);
+
+    return out;
+};
+
+
+std::string getrandomtext(int numbytes) {
+    std::string text = "";
+
+    for (int i = 0; i < numbytes; i++) {
+        char c = ((rand() % (90-48)) + 48);
+        text += c;
+    }
+
+    return text;
+};
+

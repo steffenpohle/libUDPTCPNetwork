@@ -8,7 +8,7 @@ DEFAULT_TCPPORT=6131
 DEFAULT_UDPPORT=6131
 DEFAULT_SERVER=localhost
 
-OBJLIB=network.o udp.o tcp.o unix.o ssl.o
+OBJLIB=network.o udp.o tcp.o unix.o ssl.o webserver.o json.o
 INCLIB=UDPTCPNetwork.h
 DISTNAME=libUDPTCPNetwork-$(VERSION)
 
@@ -17,7 +17,7 @@ noconfig: help
 endif
 
 
-all: dep $(TARGET) test-udp test-tcpserver test-tcpclient test-ssl
+all: dep $(TARGET) test-udp test-tcpserver test-tcpclient test-ssl test-json
 
 help:
 	echo "set up configuration"
@@ -42,6 +42,9 @@ test-ssl: $(TARGET) test-ssl.o
 
 test-udp: $(TARGET) test-udp.o
 	$(CXX) test-udp.o -o $@ -lUDPTCPNetwork -L./ -I./  $(LDFLAGS)
+
+test-json: $(TARGET) test-json.o
+	$(CXX) test-json.o -o $@ -lUDPTCPNetwork -L./ -I./  $(LDFLAGS)
 
 keygen:
 	# openssl req -nodes -new -newkey rsa:2048 -sha256 -out csr.pem -keyout privkey.pem

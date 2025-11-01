@@ -40,7 +40,6 @@
 
 #endif
 
-#include "UDPTCPNetwork-json.h"
 #include <openssl/ssl.h>
 #include <openssl/err.h>
 
@@ -73,6 +72,12 @@ void UDPTCPNetwork_Startup();
 std::string string_to_lower(std::string s);
 std::string string_to_upper(std::string s);
 int file_is_readable (const char *fname);
+
+void _debug (char *srcfile, int srcline, char *srcfunc, char *fmt,...);
+void _errorexit (char *srcfile, int srcline, char *srcfunc, char *fmt,...);
+
+#define debug(...) _debug ((char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
+#define errorexit(...) _errorexit ((char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
 
 /************************************************************************
  *
@@ -223,6 +228,7 @@ public:
 };
 #endif
 
+#include "UDPTCPNetwork-json.h"
 
 #endif
 

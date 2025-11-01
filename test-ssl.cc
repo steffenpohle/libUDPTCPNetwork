@@ -19,7 +19,7 @@ int test_sha256() {
         printf ("test for sha256 hash failed. please fix function getsha256sum()\n");
         exit (1);
     }
-    else printf ("ok\n");
+    else printf ("test for sha256 hash - ok\n");
     return 0;
 };
 

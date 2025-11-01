@@ -8,7 +8,7 @@ DEFAULT_TCPPORT=6131
 DEFAULT_UDPPORT=6131
 DEFAULT_SERVER=localhost
 
-OBJLIB=network.o udp.o tcp.o unix.o ssl.o webserver.o json.o
+OBJLIB=network.o udp.o tcp.o unix.o ssl.o json.o
 INCLIB=UDPTCPNetwork.h
 DISTNAME=libUDPTCPNetwork-$(VERSION)
 

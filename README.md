@@ -11,7 +11,6 @@ the following connection types are supported
 
 ## additional stuff
 - JSON
-- WebServer (work in progress)
 
 ## Sample Code
 

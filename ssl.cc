@@ -113,7 +113,10 @@ int SSLSocket::Connect (int sockfd, int block_timeout) {
 
 	TimeoutReset();
 	sslerror = SSL_ERROR_NONE;
-	NewClientCTX();
+	if (NewServerCTX() == 0) {
+		debug ("error on NewServerCTX()\n");
+		return 0;
+	}
 	timeout = block_timeout;
 
 	if (sockfd > 0 && block_timeout > 0) {
@@ -127,6 +130,9 @@ int SSLSocket::Connect (int sockfd, int block_timeout) {
 	}
 
 	ssl = SSL_new(ctx);
+	if (ssl == NULL) {
+		debug ("SSL_new failed\n");
+	}
 	SSL_set_fd (ssl, sockfd);
 
 	do {
@@ -141,13 +147,20 @@ int SSLSocket::Connect (int sockfd, int block_timeout) {
 
 
 
+/// @brief 
+/// @param sockfd 
+/// @param block_timeout timeout in ms
+/// @return 1 on success, 0 on error
 int SSLSocket::Accept (int sockfd, int block_timeout) {
 	int flags, res;
 
 	TimeoutReset();
 	sslerror = SSL_ERROR_NONE;
 	timeout = block_timeout;
-	NewServerCTX();
+	if (NewServerCTX() == 0) {
+		debug ("error on NewServerCTX()\n");
+		return 0;
+	}
 
 	if (sockfd > 0 && block_timeout > 0) {
 #if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
@@ -160,6 +173,9 @@ int SSLSocket::Accept (int sockfd, int block_timeout) {
 	}
 
 	ssl = SSL_new(ctx);
+	if (ssl == NULL) {
+		debug ("SSL_new failed\n");
+	}
 	SSL_set_fd (ssl, sockfd);
 	do {
 		res = SSL_accept(ssl);
@@ -264,6 +280,9 @@ long int SSLSocket::Read (char *buffer, long int len) {
 		if (ret == -1) sslerror = SSL_get_error(ssl, -1);
 	} while (ret == -1 && TimeoutTime() < timeout &&
 			(sslerror == SSL_ERROR_WANT_READ || sslerror == SSL_ERROR_WANT_WRITE));
+	if (ret == -1 && 
+		(sslerror == SSL_ERROR_WANT_READ || sslerror == SSL_ERROR_WANT_WRITE))
+			ret = 0;
 
 	return ret;
 };

@@ -8,8 +8,9 @@ DEFAULT_TCPPORT=6131
 DEFAULT_UDPPORT=6131
 DEFAULT_SERVER=localhost
 
-OBJLIB=network.o udp.o tcp.o unix.o ssl.o json.o
-INCLIB=UDPTCPNetwork.h
+CFLAGS=-I./
+OBJLIB=network.o udp.o tcp.o unix.o ssl.o json.o webutils.o webserver.o
+INCLIB=UDPTCPNetwork.h UDPTCPNetwork-json.h UDPTCPNetwork-webutils.h
 DISTNAME=libUDPTCPNetwork-$(VERSION)
 
 ifeq ($(TARGET),)
@@ -17,7 +18,9 @@ noconfig: help
 endif
 
 
-all: dep $(TARGET) test-udp test-tcpserver test-tcpclient test-ssl test-json
+all: dep $(TARGET) test-udp test-tcpserver test-tcpclient test-ssl test-json test-webserver
+
+-include .depend
 
 help:
 	echo "set up configuration"
@@ -31,6 +34,9 @@ configlinux: clean
 configwindows: clean
 	cp -f Makefile.rules.windows Makefile.rules
 
+test-webserver: $(TARGET) test-webserver.o
+	$(CXX) test-webserver.o -o $@ -lUDPTCPNetwork -L./ -I./ $(LDFLAGS)
+	
 test-tcpserver: $(TARGET) test-tcpserver.o
 	$(CXX) test-tcpserver.o -o $@ -lUDPTCPNetwork -L./ -I./ $(LDFLAGS)
 	
@@ -52,17 +58,17 @@ keygen:
 
 install: $(TARGET)
 	cp -f $(TARGET) $(PREFIX)/lib/
-	ln -s $(PREFIX)/lib/$(TARGET) $(PREFIX)/lib/lib$(OBJLIB_NAME).so
-	cp -f UDPTCPNetwork.h $(PREFIX)/include/
+	ln -sf $(PREFIX)/lib/$(TARGET) $(PREFIX)/lib/lib$(OBJLIB_NAME).so
+	cp -f UDPTCPNetwork*.h $(PREFIX)/include/
  
 uninstall:
 	rm -f $(PREFIX)/lib/$(TARGET)
 	rm -f $(PREFIX)/lib/lib$(OBJLIB_NAME).so
-	rm -f $(PREFIX)/include/UDPTCPNetwork.h
+	rm -f $(PREFIX)/include/UDPTCPNetwork*.h
 
 rebuild: clean all
 
-$(TARGET): $(OBJLIB) $(INCLIB)
+$(TARGET): $(OBJLIB)
 	$(CXX) -shared $(LINKPARAMS) -o $(TARGET) $^ $(LDFLAGS)
 	if test -f "lib$(OBJLIB_NAME).so.$(VERSION)"; then ln -sf $(TARGET) lib$(OBJLIB_NAME).so; fi
 	ar rcs lib$(OBJLIB_NAME).a $(OBJLIB)
@@ -74,6 +80,7 @@ clean:
 	rm Makefile.rules -rf 
 	rm test-tcpserver -rf
 	rm test-tcpclient -rf
+	rm test-webserver -rf
 	rm test-json -rf
 	rm test-udp -rf
 	rm test-ssl -rf

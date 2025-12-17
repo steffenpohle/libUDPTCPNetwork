@@ -65,6 +65,9 @@ TCP::TCP(string h, string p) {
 };
 
 
+/// @brief Listen on a specific TCP port for incomming connections.
+/// @param port TCP port to listen on
+/// @return 1 on success and 0 on error
 int TCP::Listen(int port) {
 	char buffer[NET_BUFFERSIZE];
 	int err, i;
@@ -122,6 +125,8 @@ int TCP::Listen(int port) {
 };
 
 
+/// @brief check for a new connection
+/// @return NULL if there is noone connected or a pointer to the TCP connection.
 TCP* TCP::Accept() {
 	fd_set rfds;
 	struct timeval tv;

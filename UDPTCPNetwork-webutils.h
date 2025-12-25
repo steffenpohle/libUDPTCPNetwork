@@ -10,10 +10,10 @@
 #define WEB_READ_BUFFER_SIZE 0x10000
 
 enum {          // request types
-    WEB_REQEST_UNSUPPORTED,
-    WEB_REQEST_GET,
-    WEB_REQEST_POST,
-    WEB_REQEST_MAX          // not set
+    WEB_REQUEST_UNSUPPORTED,
+    WEB_REQUEST_GET,
+    WEB_REQUEST_POST,
+    WEB_REQUEST_MAX          // not set
 };
 
 /***************************************************************************************
@@ -70,16 +70,32 @@ class WebServerClient {
         TCP *tcp;
         SSLSocket *ssl;         // only set if SSL is used
         char buffer[WEB_READ_BUFFER_SIZE];
+        std::string DocumentRoot;
+
+    protected:
+        WebRequestBuffer ReqBuffer;
+
     public:
         WebServerClient();
         ~WebServerClient();
+
+        void SetDecoumentRoot(std::string path) { DocumentRoot = path; };
 
         // will handle the request and send the response
         // on error reply with ERROR 500
         int Accept (TCP *socket, std::string _ssl_key, std::string _ssl_cert);
         int Accept (TCP *socket);
+        std::string CreateHeader(WebRequestBuffer *request, int errcode, 
+            std::string doc_type, int doc_size, std::string addheader);
+        int SendResponseData (WebRequestBuffer *request, std::string data, 
+            std::string addheader);
+        std::string GetFileType (std::string fname);
+        std::string Get_WebFile_FullPath(std::string file);
+
+        int SendResponseFile (WebRequestBuffer *request, std::string fname, std::string addheader);
         virtual int HandleRequest (WebRequestBuffer *req) { return 0; };
         virtual int Loop();
+        virtual int HandleRequest ();
 };
 
 #endif

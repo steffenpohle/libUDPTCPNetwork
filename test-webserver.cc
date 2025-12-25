@@ -72,7 +72,7 @@ int main (int argc, char **argv) {
                 delete tcpclient;
                 continue;
             }
-            
+            webclient->SetDecoumentRoot("./www");
             webclients.push_back(webclient);
             printf ("add new connection to client list\n");
         }
@@ -80,8 +80,11 @@ int main (int argc, char **argv) {
         // 
         // go through all the clients and check for new requests
         for (wci = webclients.begin(); wci != webclients.end(); wci++) {
+            int res = 0;
             webclient = *wci;
-            if (webclient->Loop() == 0) {
+
+            res = webclient->Loop();
+            if (res == -1) {
                 // error on loop, remove and delete webclient.
                 printf ("remove connection\n");
                 webclients.remove(webclient);

@@ -51,13 +51,13 @@ int WebRequestBuffer::AddBuffer (char *buffer, int len) {
     buffer_len += len;
     buffer_ptr[buffer_len] = 0;
 
-    debug("buffer:'%s'\n", buffer_ptr);
+    // debug("buffer:'%s'\n", buffer_ptr);
 
     return 1;
 };
 
 
-/// @brief copy the curren buffer to the dstination, resize destination if needed
+/// @brief copy the current buffer to the destination, resize destination if needed
 /// @param dstptr pointer to the destination pointer, in case of a reallocation 
 /// @param max    pointer to current allocated size of the pointer
 /// @return > 0 - len in bytes of the buffer, = -1 error occured
@@ -99,7 +99,7 @@ bool WebRequestBuffer::RequestComplete() {
 
     request = "";
     protocol_version = "HTTP/1.0";
-    request_type = WEB_REQEST_UNSUPPORTED;
+    request_type = WEB_REQUEST_UNSUPPORTED;
     buffer_pos_data = -1;
 
     if (buffer_ptr == NULL) return false;
@@ -117,8 +117,8 @@ bool WebRequestBuffer::RequestComplete() {
             // the first line holds the request type and the location/path.
             if (line == 0) {
                 hl.parameter = string_to_upper(hl.parameter);
-                if (hl.parameter.compare("GET") == 0) request_type = WEB_REQEST_GET;
-                if (hl.parameter.compare("POST") == 0) request_type = WEB_REQEST_POST;
+                if (hl.parameter.compare("GET") == 0) request_type = WEB_REQUEST_GET;
+                if (hl.parameter.compare("POST") == 0) request_type = WEB_REQUEST_POST;
                 request = string_to_lower(hl.value);
             }
 

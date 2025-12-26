@@ -93,7 +93,6 @@ class WebServerClient {
         std::string Get_WebFile_FullPath(std::string file);
 
         int SendResponseFile (WebRequestBuffer *request, std::string fname, std::string addheader);
-        virtual int HandleRequest (WebRequestBuffer *req) { return 0; };
         virtual int Loop();
         virtual int HandleRequest ();
 };

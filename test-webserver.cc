@@ -15,6 +15,7 @@ int running = 1;
 static void sig_int(int);   
 int SetupSignals();
 std::string GenerateHtmlFile();
+std::string GenerateBigHtmlFile(int size);
 
 class SimpleWebServer : public WebServer {
     private:
@@ -31,7 +32,13 @@ int SimpleWebServer::HandleRequest (WebRequestBuffer *requestbuffer, WebServerCl
     printf ("SimpleWebServerClient::HandleRequest() Request:%s\n", request.c_str());
 
     if (request.compare ("/") == 0) request = "/index.html";
-    if (request.find("/test.html") != std::string::npos) {
+    if (request.find("/big.html") != std::string::npos) {
+        std::string htmlfile = GenerateBigHtmlFile(8*1024*1024);
+
+        if (webclient->SendResponseFileFromMemory(requestbuffer, request, "", 
+                    (void*) htmlfile.c_str(), strlen(htmlfile.c_str())) != 1) return 0;
+    }
+    else if (request.find("/test.html") != std::string::npos) {
         std::string htmlfile = GenerateHtmlFile();
 
         if (webclient->SendResponseFileFromMemory(requestbuffer, request, "", 
@@ -55,6 +62,8 @@ int main (int argc, char **argv) {
     webserver.SetupSSL(DEFAULT_KEY, DEFAULT_CERT);
 
     webserver.Start();
+    debug ("http server is running on http://localhost:%d", DEFAULT_HTTP_PORT);
+    debug ("https server is running on https://localhost:%d", DEFAULT_HTTPS_PORT);
     running = 1;
 
     while (running == 1) {
@@ -98,6 +107,23 @@ std::string GenerateHtmlFile() {
     html = "<html><head><title>Random Text</title></head><body>";
     html += "<p>just some randdom number <b>";
     html += to_string(rand());
+    html += "</b>.<p>Return to <a href=\"index.html\">INDEX.HTML</a></body></html>";
+
+    return html;
+};
+
+
+
+std::string GenerateBigHtmlFile(int size) {
+    std::string html;
+    int i;
+    html = "<html><head><title>Random Big Text</title></head><body>";
+    html += "<p>just some randdom number <b>";
+    for (i = 0; i < size; i++) {
+        html += to_string(rand() % 10);
+        if ((i % 100) == 0) html += "<br>\n";
+    }
+    html += "</b><p>" + to_string(size) + " Bytes of random numbers.<br>";
     html += "</b>.<p>Return to <a href=\"index.html\">INDEX.HTML</a></body></html>";
 
     return html;

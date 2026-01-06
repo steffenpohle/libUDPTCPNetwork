@@ -1,4 +1,7 @@
 #include <unistd.h>
+#include <sysexits.h>
+#include <signal.h>
+
 #include "UDPTCPNetwork.h"
 
 #define DEFAULT_HTTP_PORT 2222
@@ -9,107 +12,93 @@
 
 int running = 1;
 
-class SimpleWebSrvClient: public WebServerClient {
+static void sig_int(int);   
+int SetupSignals();
+std::string GenerateHtmlFile();
+
+class SimpleWebServer : public WebServer {
+    private:
+    protected:
     public:
-        SimpleWebSrvClient () {};
-        ~SimpleWebSrvClient () {};
-    virtual int HandleRequest ();
+        int HandleRequest (WebRequestBuffer *requestbuffer, WebServerClient *webclient);
+};
+
+
+int SimpleWebServer::HandleRequest (WebRequestBuffer *requestbuffer, WebServerClient *webclient) {
+    if (requestbuffer == NULL || webclient == NULL) return 0;
+
+    std::string request = requestbuffer->GetRequest();
+    printf ("SimpleWebServerClient::HandleRequest() Request:%s\n", request.c_str());
+
+    if (request.compare ("/") == 0) request = "/index.html";
+    if (request.find("/test.html") != std::string::npos) {
+        std::string htmlfile = GenerateHtmlFile();
+
+        if (webclient->SendResponseFileFromMemory(requestbuffer, request, "", 
+                    (void*) htmlfile.c_str(), strlen(htmlfile.c_str())) != 1) return 0;
+    }
+    else
+        if (webclient->SendResponseFile(requestbuffer, request, "") != 1) return 0;
+
+    requestbuffer->Clear();
+    return 1;
 };
 
 
 
-int SimpleWebSrvClient::HandleRequest() {
-    std::string request = ReqBuffer.GetRequest();
-    int requesttype = ReqBuffer.GetType();
-
-    printf ("SimpleWebSrvClient::HandleRequest() Request:%s Type:%d\n", request.c_str(), requesttype);
-
-    if (request.compare ("/") == 0) request = "/index.html";
-    SendResponseFile(&ReqBuffer, request, "");
-
-    ReqBuffer.Clear();
-    return 1;
-}
-
-
 int main (int argc, char **argv) {
-    list<SimpleWebSrvClient*> webclients;
-    
-    TCP http;
-    TCP https;
+    SimpleWebServer webserver;
 
-    std::string ssl_cert = DEFAULT_CERT;
-    std::string ssl_key = DEFAULT_KEY;
+    SetupSignals();
 
-    if (http.Listen(DEFAULT_HTTP_PORT) != 1) {
-        printf ("error on listen\n");
-        exit (1);
-    }
-    printf ("test server is running on http://localhost:%d\n", DEFAULT_HTTP_PORT);
+    webserver.SetupPorts(DEFAULT_HTTP_PORT, DEFAULT_HTTPS_PORT);
+    webserver.SetupSSL(DEFAULT_KEY, DEFAULT_CERT);
 
-    if (https.Listen(DEFAULT_HTTPS_PORT) != 1) {
-        printf ("error on listen\n");
-        exit (1);
-    }
-    printf ("test server is running on https://localhost:%d\n", DEFAULT_HTTPS_PORT);
+    webserver.Start();
+    running = 1;
 
     while (running == 1) {
-        SimpleWebSrvClient *webclient = NULL;
-        list<SimpleWebSrvClient*>::iterator wci;
-        TCP *tcpclient = NULL;
-        int ssl_enabled = 1;
-        int res;
-
-        //
-        // any new connection?
-        if ((tcpclient = https.Accept()) == NULL) {
-            ssl_enabled = 0;
-            tcpclient = http.Accept();
-        }
-
-        if (tcpclient) {
-            printf ("new %s connection from %s\n", ssl_enabled ? "HTTPS" : "HTTP", tcpclient->GetRemoteAddr().c_str());
-
-            if (webclients.size() > MAX_CLIENTS) {
-                printf ("max connections reached. closing connection.\n");
-                tcpclient->Close();
-                delete tcpclient;
-                continue;
-            }
-
-            webclient = new SimpleWebSrvClient();
-            if (ssl_enabled) res = webclient->Accept(tcpclient, ssl_key, ssl_cert);
-            else             res = webclient->Accept(tcpclient);
-
-            if (res == 0) {
-                printf ("webclient could not connect. closing connection\n");
-                delete webclient;
-                delete tcpclient;
-                continue;
-            }
-            webclient->SetDecoumentRoot("./www");
-            webclients.push_back(webclient);
-            printf ("add new connection to client list\n");
-        }
-
-        // 
-        // go through all the clients and check for new requests
-        for (wci = webclients.begin(); wci != webclients.end(); wci++) {
-            int res = 0;
-            webclient = *wci;
-
-            res = webclient->Loop();
-            if (res == -1) {
-                // error on loop, remove and delete webclient.
-                printf ("remove connection\n");
-                webclients.remove(webclient);
-                delete webclient;
-                wci = webclients.begin();
-                if (wci == webclients.end()) continue;
-            }
-        }
-
+        webserver.Loop();
         usleep (1000);
     }
 };
 
+
+int SetupSignals() {
+    if (signal(SIGINT, sig_int) == SIG_ERR) {
+        errorexit ("%s:%d could not set signal for SIGINT\n", __FILE__, __LINE__);
+        return 0;
+    }
+    if (signal(SIGTERM, sig_int) == SIG_ERR) {
+        errorexit ("%s:%d could not set signal for SIGTERM\n", __FILE__, __LINE__);
+        return 0;
+    }
+    if (signal(SIGHUP, sig_int) == SIG_ERR) {
+        errorexit ("%s:%d could not set signal for SIGHUB\n", __FILE__, __LINE__);
+        return 0;
+    }
+    if (signal(SIGUSR1, sig_int) == SIG_ERR) {
+        errorexit ("%s:%d could not set signal for SIGHUB\n", __FILE__, __LINE__);
+        return 0;
+    }
+    return 1;
+};
+
+static void sig_int(int sig) {
+    if (signal (SIGINT, sig_int) == SIG_ERR) errorexit ("could not set up signal SIGINT\n");
+
+    printf ("\n\nSignal Int\n\n");
+
+    running = 0;
+}
+
+
+std::string GenerateHtmlFile() {
+    std::string html;
+    html = "<html><head><title>Random Text</title></head><body>";
+    html += "<p>just some randdom number <b>";
+    html += to_string(rand());
+    html += "</b>.<p>Return to <a href=\"index.html\">INDEX.HTML</a></body></html>";
+
+    return html;
+};

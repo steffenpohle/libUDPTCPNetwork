@@ -71,6 +71,7 @@ class WebServerClient {
         SSLSocket *ssl;         // only set if SSL is used
         char buffer[WEB_READ_BUFFER_SIZE];
         std::string DocumentRoot;
+        void *callback_request;
 
     protected:
         WebRequestBuffer ReqBuffer;
@@ -93,8 +94,41 @@ class WebServerClient {
         std::string Get_WebFile_FullPath(std::string file);
 
         int SendResponseFile (WebRequestBuffer *request, std::string fname, std::string addheader);
-        virtual int Loop();
-        virtual int HandleRequest ();
+        int SendResponseFileFromMemory (WebRequestBuffer *request, std::string fname, std::string addheader, 
+                                        void *memptr, int memsize);
+        WebRequestBuffer * Loop();
 };
+
+
+class WebServer {
+    private:
+        int running;
+        int conf_maxclients;
+        int conf_httpport;
+        int conf_httpsport;
+        std::string conf_docroot;
+        std::string conf_sslkey;
+        std::string conf_sslcert;
+        list<WebServerClient*> webclients;
+
+        TCP http;
+        TCP https;
+    protected:
+    public:
+        WebServer();
+        ~WebServer();
+
+        int SetupMaxClients(int maxclients);
+        int SetupDocumentRoot(std::string docroot);
+        int SetupSSL(std::string sslkeyfile, std::string sslcertfile);
+        int SetupPorts (int httpport, int httpsport);
+
+        int Start();
+        int Loop();
+        int Stop();
+
+        virtual int HandleRequest (WebRequestBuffer *requestbuffer, WebServerClient *webclient);
+};
+
 
 #endif

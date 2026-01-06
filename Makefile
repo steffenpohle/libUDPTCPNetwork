@@ -1,5 +1,5 @@
 .SILENT: help
-VERSION=0.2
+VERSION=0.3
 OBJLIB_NAME=UDPTCPNetwork
 
 -include Makefile.rules

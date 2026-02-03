@@ -224,7 +224,7 @@ int WebServerClient::SendResponseFileFromMemory (WebRequestBuffer *request, std:
     // debug ("send file %s with %ld bytes\n", fname.c_str(), filereadbytes);
 
     if (l != bytestosend) {
-        debug ("could not send all data. bytestosend:%d l:%d Error:%s\n", bytestosend, l, strerror(errno));
+        // debug ("could not send all data. bytestosend:%d l:%d Error:%s\n", bytestosend, l, strerror(errno));
         free (outbuffer);
         return 0;
     }

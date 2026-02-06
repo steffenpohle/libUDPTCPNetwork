@@ -1,3 +1,6 @@
+2026-02-06:
+- fixed: character '=' was ignored in the request
+
 2026-01-06: Version: 0.3
 - Added a simple WebServer functionality.
 

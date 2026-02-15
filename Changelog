@@ -1,3 +1,6 @@
+2026-02-15:
+- webserver exited if file was not found. Return error code and keep running
+
 2026-02-06:
 - fixed: character '=' was ignored in the request
 

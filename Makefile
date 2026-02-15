@@ -60,6 +60,7 @@ install: $(TARGET)
 	cp -f $(TARGET) $(PREFIX)/lib/
 	ln -sf $(PREFIX)/lib/$(TARGET) $(PREFIX)/lib/lib$(OBJLIB_NAME).so
 	cp -f UDPTCPNetwork*.h $(PREFIX)/include/
+	ldconfig
  
 uninstall:
 	rm -f $(PREFIX)/lib/$(TARGET)

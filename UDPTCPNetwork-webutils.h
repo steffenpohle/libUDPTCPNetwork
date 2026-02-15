@@ -97,6 +97,7 @@ class WebServerClient {
         int SendResponseFileFromMemory (WebRequestBuffer *request, std::string fname, std::string addheader, 
                                         void *memptr, int memsize);
         WebRequestBuffer * Loop();
+		std::string GenErrorHtml(int errorcode, std::string errortext);
 };
 
 

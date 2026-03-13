@@ -1,3 +1,6 @@
+2026-03-13:
+- json could not handle double types.
+
 2026-02-15:
 - webserver exited if file was not found. Return error code and keep running
 - webserver did not set the document root as expected 

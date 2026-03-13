@@ -52,6 +52,7 @@ public:
 	int GetValue(std::string varname, std::string *dest);
 	int GetValueInt(std::string varname, int *dest);
 	int GetValueInt64(std::string varname, int64_t *dest);
+	int GetValueDouble(std::string varname, double *dest);
 	int GetValueString(std::string varname, std::string *dest);
 	int GetObject(std::string varname, JSONParse *dest);
 

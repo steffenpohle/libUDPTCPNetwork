@@ -1,3 +1,8 @@
+2026-03-17:
+- ssl: somehow ssl is not showing a closed TCP stream.
+  if the tcp stream closes, we get do not get any error and no data.
+  ret = SSL_read(ssl, buffer, len); will just return 0
+
 2026-03-13:
 - json could not handle double types.
 

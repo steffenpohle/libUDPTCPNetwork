@@ -280,10 +280,11 @@ long int SSLSocket::Read (char *buffer, long int len) {
 		if (ret == -1) sslerror = SSL_get_error(ssl, -1);
 	} while (ret == -1 && TimeoutTime() < timeout &&
 			(sslerror == SSL_ERROR_WANT_READ || sslerror == SSL_ERROR_WANT_WRITE));
+
+	if (ret == 0 && sslerror == 0) return -1;
 	if (ret == -1 && 
 		(sslerror == SSL_ERROR_WANT_READ || sslerror == SSL_ERROR_WANT_WRITE))
 			ret = 0;
-
 	return ret;
 };
 

@@ -1,3 +1,7 @@
+2026-03-26:
+- WebRequestBuffer::GetRequestCmdObj complete values where the pointer
+  is set.
+
 2026-03-17:
 - ssl: somehow ssl is not showing a closed TCP stream.
   if the tcp stream closes, we get do not get any error and no data.

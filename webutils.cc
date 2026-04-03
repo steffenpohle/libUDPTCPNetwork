@@ -64,7 +64,7 @@ int WebRequestBuffer::AddBuffer (char *buffer, int len) {
 int WebRequestBuffer::GetBuffer (char **dstptr, int *max) {
     // check: valid pointers
     if (dstptr == NULL || max == NULL) {
-        fprintf (stderr, "%s:%d not pointer to buffer or not pointer to a lenght set\n",
+        fprintf (stderr, "%s:%d no pointer to buffer or no pointer to a lenght set\n",
                  __FILE__, __LINE__);
         return -1;
     }      
@@ -156,15 +156,13 @@ int WebRequestBuffer::GetRequestCmdObj(std::string *cmd, std::string *obj, JSONP
     std::string rq = GetRequest();
     int secslash = 0;
 
-    if (cmd == NULL || obj == NULL || jp == NULL)
-        errorexit ("Fatal Error cmd:%p obj:%p jp:%p none of these should be NULL\n",
-            cmd, obj, jp);
-
     secslash = rq.find ('/', 1);
-    *cmd = rq.substr(1, secslash-1);
-    *obj = rq.substr(secslash+1, std::string::npos);
-    if (buffer_pos_data > 0)    (*jp).Set(buffer_ptr+buffer_pos_data);
-    else                        (*jp).Clear();
+    if (cmd != NULL) *cmd = rq.substr(1, secslash-1);
+    if (obj != NULL) *obj = rq.substr(secslash+1, std::string::npos);
+    if (jp != NULL) {
+		if (buffer_pos_data > 0)    (*jp).Set(buffer_ptr+buffer_pos_data);
+	    else                        (*jp).Clear();
+	}
 
     return 1;
 }

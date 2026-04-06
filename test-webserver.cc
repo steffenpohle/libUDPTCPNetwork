@@ -1,6 +1,7 @@
 #include <unistd.h>
 #include <sysexits.h>
 #include <signal.h>
+#include <math.h>
 
 #include "UDPTCPNetwork.h"
 
@@ -14,6 +15,7 @@ int running = 1;
 
 static void sig_int(int);   
 int SetupSignals();
+std::string GenerateDataSet(JSONParse *jpdata);
 std::string GenerateHtmlFile();
 std::string GenerateBigHtmlFile(int size);
 
@@ -43,6 +45,16 @@ int SimpleWebServer::HandleRequest (WebRequestBuffer *requestbuffer, WebServerCl
 
         if (webclient->SendResponseFileFromMemory(requestbuffer, request, "", 
                     (void*) htmlfile.c_str(), strlen(htmlfile.c_str())) != 1) return 0;
+    }
+    else if (request.find("/getdata") != std::string::npos) {
+        std::string response;
+        JSONParse data;
+
+        requestbuffer->GetRequestCmdObj(NULL, NULL, &data);
+        response = GenerateDataSet(&data);
+    
+        if (webclient->SendResponseFileFromMemory(requestbuffer, request, "", 
+                    (void*) response.c_str(), strlen(response.c_str())) != 1) return 0;
     }
     else
         if (webclient->SendResponseFile(requestbuffer, request, "") != 1) return 0;
@@ -93,6 +105,7 @@ int SetupSignals() {
     return 1;
 };
 
+
 static void sig_int(int sig) {
     if (signal (SIGINT, sig_int) == SIG_ERR) errorexit ("could not set up signal SIGINT\n");
 
@@ -128,3 +141,27 @@ std::string GenerateBigHtmlFile(int size) {
 
     return html;
 };
+
+
+std::string GenerateDataSet(JSONParse *jpdata) {
+	JSONParse jp;
+    std::string text;
+
+    if (! jpdata->GetValueString("oldtext", &text)) text = "no old text";
+    else {
+        for (int i = 0; i < text.length(); i++) 
+            text[i] = toupper(text[i]);
+    }
+
+    jp.Clear();
+
+    jp.AddObject("sin", 100*sin((double)time(NULL)*M_2_PI/120.0));
+    jp.AddObject("cos", 100*cos((double)time(NULL)*M_2_PI/120.0));
+    jp.AddObject("tan", 100*tan((double)time(NULL)*M_2_PI/120.0));
+    jp.AddObject("time", (int64_t) time(NULL));
+    jp.AddObject("text", text);
+
+	return jp.ToString();
+};
+
+

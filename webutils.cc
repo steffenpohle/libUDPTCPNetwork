@@ -193,13 +193,19 @@ std::string WebRequestBuffer::GetRequest() {
 std::string WebRequestBuffer::GetCookie(std::string name) {
     std::list<WebHeaderLine>::iterator il;
     std::size_t i;
+    std::string s;
 
+    //
+    // search for coockie line
     for (il = headerlines.begin(); il != headerlines.end(); il++) {
         if (string_to_lower(il->parameter).compare("cookie:") == 0) {
-            i = il->value.find('=');
+            //
+            // search for the correct cookie
+            i = il->value.find(name + '=');
             if (i == std::string::npos) continue;
-            if (il->value.substr(0, i).compare(name) == 0) 
-                return il->value.substr(i+1, std::string::npos);
+            s = il->value.substr(i, std::string::npos);
+            s = s.substr(s.find('=')+1, std::string::npos);
+            return s.substr (0, s.find(';'));
         }
     }
     return "";

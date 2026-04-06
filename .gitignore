@@ -1,8 +1,11 @@
+.vscode
 fbconfig.config
 *.oo
 *.o
 *.so.*
 *.so
+test-webserver
+test-json
 test-ssl
 test-tcpclient
 test-tcpserver

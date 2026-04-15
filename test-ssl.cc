@@ -156,6 +156,15 @@ void client () {
 int main (int argc, char **argv) {
 	pid_t pid;
 
+
+	std::string user_salt;
+    user_salt = getrandomtext(16);	debug ("test:%s", user_salt.c_str());
+    user_salt = getrandomtext(16);	debug ("test:%s", user_salt.c_str());
+    user_salt = getrandomtext(16);	debug ("test:%s", user_salt.c_str());
+    user_salt = getrandomtext(16);	debug ("test:%s", user_salt.c_str());
+    user_salt = getrandomtext(16);	debug ("test:%s", user_salt.c_str());
+
+
 #if defined(_WIN32) || defined(_WIN64) || defined(__CYGWIN__)
 #else
 	pid = fork();

@@ -375,6 +375,10 @@ std::string getsha256sum(std::string *in) {
 
 std::string getrandomtext(int numbytes) {
     std::string text = "";
+	unsigned int seed;
+
+	seed = arc4random();
+	srand(seed);
 
     for (int i = 0; i < numbytes; i++) {
         char c = ((rand() % (90-48)) + 48);

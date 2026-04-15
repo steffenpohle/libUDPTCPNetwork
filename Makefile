@@ -18,7 +18,7 @@ noconfig: help
 endif
 
 
-all: dep $(TARGET) test-udp test-tcpserver test-tcpclient test-ssl test-json test-webserver
+all: dep $(TARGET) test-udp test-tcpserver test-tcpclient test-ssl test-json test-webserver test-getrandom
 
 -include .depend
 
@@ -36,6 +36,9 @@ configwindows: clean
 
 test-webserver: $(TARGET) test-webserver.o
 	$(CXX) test-webserver.o -o $@ -lUDPTCPNetwork -L./ -I./ $(LDFLAGS)
+	
+test-getrandom: $(TARGET) test-getrandom.o
+	$(CXX) test-getrandom.o -o $@ -lUDPTCPNetwork -L./ -I./ $(LDFLAGS)
 	
 test-tcpserver: $(TARGET) test-tcpserver.o
 	$(CXX) test-tcpserver.o -o $@ -lUDPTCPNetwork -L./ -I./ $(LDFLAGS)

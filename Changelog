@@ -1,3 +1,7 @@
+2026-04-15:
+- getrandomtext did not init with a good seed value. using the sample from the
+  linux man pages.
+
 2026-04-04:
 - WebRequestBuffer::GerCookie did not return the correct cookie
 - test-webserver: added some basic data in and output.

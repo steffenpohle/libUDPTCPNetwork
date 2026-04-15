@@ -4,6 +4,7 @@ fbconfig.config
 *.o
 *.so.*
 *.so
+test-getrandom
 test-webserver
 test-json
 test-ssl

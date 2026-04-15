@@ -5,7 +5,7 @@ ETCPREFIX = /etc
 LINUXVERSION = 1
 
 CXX = g++
-CXXFLAGS = -ggdb -fPIC -pg -Wno-write-strings -I./ -std=c++11 -DBUILD_LINUX=1
+CXXFLAGS = -fPIC -pg -Wno-write-strings -I./ -std=c++11 -DBUILD_LINUX=1
 LDFLAGS = -lm -pg -lssl -lcrypto
 
 TARGET = lib$(OBJLIB_NAME).so.$(VERSION)

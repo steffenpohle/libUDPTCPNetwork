@@ -388,3 +388,111 @@ std::string getrandomtext(int numbytes) {
     return text;
 };
 
+
+//                                      1         2         3         4         5         6
+//                            0123456789012345678901234567890123456789012345678901234567890123
+static char base64table1[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
+static char base64table2[] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+
+int base64encode(char *ibuffer, int ilen, std::string *output, int urlsafe) {
+	int icnt;		// input pos
+	char c1, c2;	// two bytes
+	int idx;
+
+	*output = "";
+
+	for (c1 = 0, c2 = 0, icnt = 0; icnt < ilen; icnt++) {
+		// byte 0
+		c1 = ibuffer[icnt];
+		idx = c1 >> 2;
+		*output += (urlsafe ? base64table2[idx] : base64table1[idx]);
+		
+		// byte 1
+		if (++icnt >= ilen) break;
+		c2 = ibuffer[icnt];
+		idx = (c1 & 0x03) << 4 | (c2 >> 4);
+		*output += (urlsafe ? base64table2[idx] : base64table1[idx]);
+
+		// byte 2
+		if (++icnt >= ilen) break;
+		c1 = ibuffer[icnt];
+		idx = (c2 & 0x07) << 2 | (c1 & 0xC0) >> 6;
+		*output += (urlsafe ? base64table2[idx] : base64table1[idx]);
+		idx = c1 & 0x3F;
+		*output += (urlsafe ? base64table2[idx] : base64table1[idx]);
+	}
+
+	switch (icnt % 3) {
+		case 0:
+			break;
+		case 1:
+			idx = (c1 & 0x03) << 4;
+			*output += (urlsafe ? base64table2[idx] : base64table1[idx]);
+			*output += '=';
+			*output += '=';
+			break;
+		case 2:
+			idx = (c2 & 0x07) << 2;
+			*output += (urlsafe ? base64table2[idx] : base64table1[idx]);
+			*output += '=';
+			break;
+	}
+
+	return 1;
+};
+
+
+int _base64getidx(char c) {
+	char *p;
+
+	if (c == '=') return 0;
+	p = strchr (base64table1, c);
+	if (p != NULL) return p-base64table1;
+	p = strchr (base64table2, c);
+	if (p != NULL) return p-base64table2;
+
+	return -1;
+};
+
+int base64decode(std::string input, char **obuffer, int *olen) {
+	int ocnt;
+	int icnt;
+	int v1, v2;
+	int ilen = input.length();
+	char c;
+
+	// calculate and realloc size of buffer
+	if (*obuffer == NULL || (1 + ilen*3/4) < *olen) {
+		*olen = 1 + ilen*3/4;
+		*obuffer = (char*) realloc(*obuffer, *olen);
+	}
+
+	for (v1 = 0, v2 = 0, ocnt = 0, icnt = 0; icnt < ilen && ocnt < *olen; icnt++) {
+		// read byte 1
+		v1 = _base64getidx(input[icnt]);
+		if (++icnt >= ilen || v1 == -1) return 0;
+		v2 = _base64getidx(input[icnt]);
+		if (v2 == -1) return 0;
+		c = ((v1 << 2) | ((v2 & 0x30) >> 4)) & 0xFF;
+		(*obuffer)[ocnt++] = c;
+			
+		// read byte 2
+		if (++icnt >= ilen) return 0;
+		if (input[icnt] == '=') break;
+		v1 = _base64getidx(input[icnt]);
+		if (v1 == -1) return 0;
+		c = ((v2 & 0x07) << 4 | (v1 & 0x3C) >> 2) & 0xFF;
+		(*obuffer)[ocnt++] = c;
+		
+		// read byte 3
+		if (++icnt >= ilen) return 0;
+		if (input[icnt] == '=') break;
+		v2 = _base64getidx(input[icnt]);
+		if (v2 == -1) return 0;
+		c = ((v1 & 0x03) << 6| (v2 & 0x3F)) & 0xFF;
+		(*obuffer)[ocnt++] = c;
+	}
+	*olen = ocnt;
+	return 1;
+};
+

@@ -199,6 +199,9 @@ public:
 
 std::string getsha256sum(std::string *in);
 std::string getrandomtext(int numbytes);
+int base64encode(char *ibuffer, int ilen, std::string *output, int urlsafe);
+int base64decode(std::string input, char **obuffer, int *olen);
+
 
 /************************************************************************
  * unix socket related functions

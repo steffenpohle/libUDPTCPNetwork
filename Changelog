@@ -1,3 +1,11 @@
+Version 0.4:
+=============
+2026-04-16:
+- base64encode and base64decode implemented
+
+Version 0.3:
+=============
+
 2026-04-15:
 - getrandomtext did not init with a good seed value. using the sample from the
   linux man pages.

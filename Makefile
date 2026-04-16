@@ -1,5 +1,5 @@
 .SILENT: help
-VERSION=0.3
+VERSION=0.4
 OBJLIB_NAME=UDPTCPNetwork
 
 -include Makefile.rules
@@ -8,7 +8,7 @@ DEFAULT_TCPPORT=6131
 DEFAULT_UDPPORT=6131
 DEFAULT_SERVER=localhost
 
-CFLAGS=-I./
+CFLAGS=-I./ -ggdb
 OBJLIB=network.o udp.o tcp.o unix.o ssl.o json.o webutils.o webserver.o
 INCLIB=UDPTCPNetwork.h UDPTCPNetwork-json.h UDPTCPNetwork-webutils.h
 DISTNAME=libUDPTCPNetwork-$(VERSION)
@@ -18,7 +18,7 @@ noconfig: help
 endif
 
 
-all: dep $(TARGET) test-udp test-tcpserver test-tcpclient test-ssl test-json test-webserver test-getrandom
+all: dep $(TARGET) test-udp test-tcpserver test-tcpclient test-ssl test-json test-webserver test-getrandom test-base64
 
 -include .depend
 
@@ -36,6 +36,9 @@ configwindows: clean
 
 test-webserver: $(TARGET) test-webserver.o
 	$(CXX) test-webserver.o -o $@ -lUDPTCPNetwork -L./ -I./ $(LDFLAGS)
+	
+test-base64: $(TARGET) test-base64.o
+	$(CXX) test-base64.o -o $@ -lUDPTCPNetwork -L./ -I./ $(LDFLAGS)
 	
 test-getrandom: $(TARGET) test-getrandom.o
 	$(CXX) test-getrandom.o -o $@ -lUDPTCPNetwork -L./ -I./ $(LDFLAGS)

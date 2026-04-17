@@ -60,6 +60,8 @@ class WebRequestBuffer {
         std::string GetProtocolVersion() { return protocol_version; };
         int GetRequestCmdObj(std::string *cmd, std::string *obj, JSONParse *jp);
         std::string GetCookie(std::string name);
+        std::string GetHeader(std::string name);
+        std::list<WebHeaderLine> GetHeaders();
 };
 
 

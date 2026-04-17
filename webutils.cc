@@ -212,3 +212,23 @@ std::string WebRequestBuffer::GetCookie(std::string name) {
 };
 
 
+std::string WebRequestBuffer::GetHeader(std::string name) {
+    std::list<WebHeaderLine>::iterator il;
+    std::size_t i;
+    std::string s;
+
+    //
+    // search for coockie line
+    for (il = headerlines.begin(); il != headerlines.end(); il++) {
+        if ((string_to_lower(il->parameter).compare(string_to_lower(name)) == 0) ||
+            (string_to_lower(il->parameter).compare(string_to_lower(name) + ':') == 0)) {
+            return il->value;
+        }
+    }
+    return "";
+};
+
+
+std::list<WebHeaderLine> WebRequestBuffer::GetHeaders() {
+    return headerlines;
+};

@@ -2,6 +2,7 @@ Version 0.4:
 =============
 2026-04-17:
 - adding function to request a certain headline
+- base64decode increase the outputbuffer by 2 bytes for null-temrinated strings
 
 2026-04-16:
 - base64encode and base64decode implemented

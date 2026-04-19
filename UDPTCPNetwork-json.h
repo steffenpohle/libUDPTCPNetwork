@@ -29,6 +29,7 @@ public:
 	void Set (std::string n, int64_t v);
 	void Set (std::string n, std::string v);
 	void SetArray (std::string n, std::list<JSONElement> *l);
+	void SetArray (std::string n);
 	void SetAddArray (std::string n, std::string jpstring);
 	void SetObject (std::string n, std::string s);
 	static std::string StringAddEscape(std::string *s);

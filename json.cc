@@ -533,12 +533,19 @@ void JSONElement::Set (std::string n, std::string v) {
 };
 
 
+void JSONElement::SetArray (std::string n) {
+	name = n;
+	type = JSON_T_ARRAY;
+	value = "[]";
+};
+
+
 void JSONElement::SetArray (std::string n, std::list<JSONElement> *l) {
 	std::list<JSONElement>::iterator iter;
 
 	name = n;
 	value = "[";
-	type = JSON_T_STRING;
+	type = JSON_T_ARRAY;
 
 	for (iter = l->begin(); iter != l->end(); iter++) {
 		if (iter != l->begin()) value += ",";

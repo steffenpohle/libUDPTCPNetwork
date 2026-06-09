@@ -13,6 +13,10 @@ enum {          // request types
     WEB_REQUEST_UNSUPPORTED,
     WEB_REQUEST_GET,
     WEB_REQUEST_POST,
+    WEB_REQUEST_PUT,
+    WEB_REQUEST_PATCH,
+    WEB_REQUEST_DELETE,
+    WEB_REQUEST_HEAD,
     WEB_REQUEST_MAX          // not set
 };
 
@@ -45,13 +49,14 @@ class WebRequestBuffer {
         std::string protocol_version;
         std::list<WebHeaderLine> headerlines;
         int buffer_pos_data;
-    
+
     public:
         WebRequestBuffer();
         ~WebRequestBuffer();
 
         int AddBuffer (char *b, int len);
-        int GetBuffer (char **dstptr, int *max);
+        int GetBuffer (char **dstptr, int *max);    // get the current buffer (incl. Headers), resize if needed
+        int GetData (char **dstptr, int *max);      // get the data part of the buffer, resize if needed
         bool RequestComplete();
         void Clear()   { buffer_len = 0; };
         int GetType() { return request_type; };

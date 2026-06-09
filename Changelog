@@ -1,5 +1,9 @@
 Version 0.4:
 =============
+2026-06-09:
+- WebRequestBuffer::RequestComplete did not check the content lenght and the 
+  data size correctly.
+
 2026-04-19:
 - JSONElement: adding SetArray function to create an valid empty array
 

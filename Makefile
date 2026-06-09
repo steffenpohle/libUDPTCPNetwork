@@ -18,7 +18,7 @@ noconfig: help
 endif
 
 
-all: dep $(TARGET) test-udp test-tcpserver test-tcpclient test-ssl test-json test-webserver test-getrandom test-base64
+all: dep $(TARGET) test-udp test-tcpserver test-tcpclient test-ssl test-json test-webserver test-getrandom test-base64 test-webbuffer
 
 -include .depend
 
@@ -58,6 +58,9 @@ test-udp: $(TARGET) test-udp.o
 test-json: $(TARGET) test-json.o
 	$(CXX) test-json.o -o $@ -lUDPTCPNetwork -L./ -I./  $(LDFLAGS)
 
+test-webbuffer: $(TARGET) test-webbuffer.o
+	$(CXX) test-webbuffer.o -o $@ -lUDPTCPNetwork -L./ -I./  $(LDFLAGS)
+
 keygen:
 	# openssl req -nodes -new -newkey rsa:2048 -sha256 -out csr.pem -keyout privkey.pem
 	openssl req -x509 -sha256 -nodes -days 365 -newkey rsa:2048 -keyout privkey.pem -out cert.pem
@@ -89,6 +92,7 @@ clean:
 	rm test-tcpclient -rf
 	rm test-webserver -rf
 	rm test-getrandom -rf
+	rm test-webbuffer -rf
 	rm test-base64 -rf
 	rm test-json -rf
 	rm test-udp -rf

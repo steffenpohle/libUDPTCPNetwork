@@ -1,3 +1,7 @@
+2026-08-02:
+- JSON to string reports wired to JSON_T_NONE types.
+  also empty names? - we will ignore these.
+
 Version 0.4:
 =============
 2026-06-09:

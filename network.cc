@@ -105,7 +105,7 @@ void UDPTCPNetwork_debug_set_logfile(std::string fname) {
 #define LEN_TEXT 256
 #define DEBUG_TEXT1LEN 4096
 #define DEBUG_TEXT2LEN (DEBUG_TEXT1LEN+LEN_TEXT)
-void UDPTCPNetwork_debug (char *srcfile, int srcline, char *srcfunc, char *fmt,...) {
+void UDPTCPNetwork_debug (int force, char *srcfile, int srcline, char *srcfunc, char *fmt,...) {
 	va_list args;
 	char texttime[LEN_TEXT];
 	char text1[DEBUG_TEXT1LEN];
@@ -116,7 +116,7 @@ void UDPTCPNetwork_debug (char *srcfile, int srcline, char *srcfunc, char *fmt,.
 	struct tm tmp;
 	struct tm *tmptr = NULL;
 
-	if (debug_enabeld == 0) return;
+	if (debug_enabeld == 0 && force == 0) return;
 
 	va_start (args, fmt);
 		vsnprintf (text1, (DEBUG_TEXT1LEN-1), fmt, args);
@@ -155,7 +155,7 @@ void UDPTCPNetwork_errorexit (char *srcfile, int srcline, char *srcfunc, char *f
 	va_list args;
 
 	va_start (args, fmt);
-    UDPTCPNetwork_debug (srcfile, srcline, srcfunc, fmt, args);
+    UDPTCPNetwork_debug (1, srcfile, srcline, srcfunc, fmt, args);
 	va_end (args);
 
     exit (1);

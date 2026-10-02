@@ -80,8 +80,9 @@ void UDPTCPNetwork_errorexit (char *srcfile, int srcline, char *srcfunc, char *f
 void UDPTCPNetwork_enable_debug (int enable);
 
 #ifndef UDPTCPNETWORK_DISABLE_DEBUG
-#define debug(...) UDPTCPNetwork_debug ((char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
-#define errorexit(...) UDPTCPNetwork_errorexit ((char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
+#define debug(...) UDPTCPNetwork_debug (0, (char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
+#define debugerror(...) UDPTCPNetwork_debug (0, (char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
+#define errorexit(...) UDPTCPNetwork_errorexit (1, (char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
 #define debug_enable(enable) UDPTCPNetwork_enable_debug (enable)
 #endif
 

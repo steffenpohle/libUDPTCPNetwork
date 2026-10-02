@@ -74,16 +74,15 @@ std::string string_to_upper(std::string s);
 int file_is_readable (const char *fname);
 
 
+void UDPTCPNetwork_debug_set_logfile (std::string fname);
+void UDPTCPNetwork_debug (char *srcfile, int srcline, char *srcfunc, char *fmt,...);
+void UDPTCPNetwork_errorexit (char *srcfile, int srcline, char *srcfunc, char *fmt,...);
+void UDPTCPNetwork_enable_debug (int enable);
+
 #ifndef UDPTCPNETWORK_DISABLE_DEBUG
-void debug_set_logfile (std::string fname);
-void _debug (char *srcfile, int srcline, char *srcfunc, char *fmt,...);
-void _errorexit (char *srcfile, int srcline, char *srcfunc, char *fmt,...);
-
-#ifndef debug
-#define debug(...) _debug ((char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
-#endif
-#define errorexit(...) _errorexit ((char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
-
+#define debug(...) UDPTCPNetwork_debug ((char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
+#define errorexit(...) UDPTCPNetwork_errorexit ((char*)__FILE__, __LINE__, (char*)__FUNCTION__, (char*)__VA_ARGS__)
+#define debug_enable(enable) UDPTCPNetwork_enable_debug (enable)
 #endif
 
 /************************************************************************

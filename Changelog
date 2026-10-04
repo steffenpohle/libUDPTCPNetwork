@@ -1,3 +1,7 @@
+2026-08-04:
+- JSON handling with arrays had serval issues.
+  added test-json file to test also nested arrays.
+
 2026-08-02:
 - JSON to string reports wired to JSON_T_NONE types.
   also empty names? - we will ignore these.

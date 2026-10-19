@@ -29,7 +29,6 @@ int dns_filladdr (string host, string port, int ai_family, struct sockaddr_stora
     hints.ai_socktype = SOCK_DGRAM;
 
     if ((err = getaddrinfo (host.c_str(), port.c_str(), &hints, &res)) < 0) {
-    	fprintf (stdout, "dns_filladdr (getaddrinfo):%s\n", gai_strerror (err));
     	return -1;
     }
 

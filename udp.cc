@@ -128,7 +128,7 @@ long int UDP::Write(string destaddr, char *buffer, long int len) {
 		host = destaddr.substr (0, pos);
 	}
 
-	dns_filladdr (host, port, PF_INET, &dstAddr);
+	if (dns_filladdr (host, port, PF_INET, &dstAddr) < 0) return -1;
 	if (sendto (s, buffer, len, 0, (sockaddr *) &dstAddr, addrlen) == -1) {
 	    return -1;
 	}

@@ -8,6 +8,7 @@
 #include <fcntl.h>
 #include <unistd.h> /* close() */
 #include <string.h> /* memset() */
+#include <sys/time.h> /* gettimeofday() */
 
 using namespace std;
 

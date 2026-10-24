@@ -1,3 +1,6 @@
+2026-10-24:
+- tcp.cc: on hosts with disabled ipv6, we could not listen on IPV4 only
+
 2026-08-04:
 - JSON handling with arrays had serval issues.
   added test-json file to test also nested arrays.

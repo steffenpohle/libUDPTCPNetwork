@@ -1,3 +1,7 @@
+2026-11-08:
+- WebServerClient::GetFileType is not comparing for the file extension, but more
+  if it contains some words like .jpg, or .html
+
 2026-10-24:
 - tcp.cc: on hosts with disabled ipv6, we could not listen on IPV4 only
 

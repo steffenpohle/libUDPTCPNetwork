@@ -180,6 +180,7 @@ std::string WebServerClient::GetFileType (std::string fname) {
     if (suffix.find (".htm") != std::string::npos) return res;
     if (suffix.find (".js")  != std::string::npos) return res;
     if (suffix.find (".json") != std::string::npos) return "application/json; charset=utf-8";
+    if (suffix.find (".css") != std::string::npos) return "text/css";
     if (suffix.find (".svg") != std::string::npos) return "image/svg+xml";
     if (suffix.find (".png") != std::string::npos) return "image/png";
     if (suffix.find (".jpg") != std::string::npos) return "image/jpeg";

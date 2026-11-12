@@ -126,7 +126,7 @@ class WebServer {
         WebServer();
         ~WebServer();
 
-        int SetupMaxClients(int maxclients);
+        int SetupMaxClients(int maxclients) { conf_maxclients = maxclients; return 1; };
         int SetupDocumentRoot(std::string docroot);
         int SetupSSL(std::string sslkeyfile, std::string sslcertfile);
         int SetupPorts (int httpport, int httpsport);

@@ -93,6 +93,7 @@ class WebServerClient {
         // on error reply with ERROR 500
         int Accept (TCP *socket, std::string _ssl_key, std::string _ssl_cert);
         int Accept (TCP *socket);
+        std::string GetRemoteAddr() { return tcp != NULL ? tcp->GetRemoteAddr() : ""; };
         std::string CreateHeader(WebRequestBuffer *request, int errcode, 
             std::string doc_type, int doc_size, std::string addheader);
         int SendResponseData (WebRequestBuffer *request, std::string data, 

@@ -36,7 +36,7 @@ int WebServerClient::Accept (TCP *socket, std::string _ssl_key, std::string _ssl
     tcp = NULL;
 
     tcp = socket;
-
+    
     ssl_key = _ssl_key;
     ssl_cert = _ssl_cert;
     ssl = new SSLSocket;
@@ -57,7 +57,7 @@ int WebServerClient::Accept (TCP *socket) {
     tcp = NULL;
     
     tcp = socket;
-
+    
     return 1;
 };
 
